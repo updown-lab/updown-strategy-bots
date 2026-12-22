@@ -1,0 +1,4 @@
+requests
+websocket-client
+websockets
+tzdata; platform_system == "Windows"

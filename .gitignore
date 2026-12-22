@@ -1,0 +1,27 @@
+# run output
+data/
+engine/bot/state/
+*.jsonl
+*.log
+*.gz
+status.json
+report_daily.*
+heartbeat.json
+first_start.txt
+market_class.json
+*.lock
+.*_heartbeat*
+*.tmp
+KILL
+# secrets
+.env
+.env.*
+*.key
+*.pem
+# python and editors
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/

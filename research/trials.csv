@@ -1,0 +1,102 @@
+id,date,family,idea,variants,sealed,verdict
+T001,2026-10-11,adaptive,hourly manager over 12 rules,12,yes,FAIL
+T002,2026-10-22,direction_pattern,two early groups agreeing,,yes,FAIL
+T003,2026-10-24,direction_pattern,buy table winner when indicators disagree,384,yes,FAIL
+T004,2026-10-25,execution_maker,0.50 bid on all patterns,,yes,FAIL
+T005,2026-10-23,direction_pattern,binary formulas x pre/open/seq,60,yes,FAIL
+T006,2026-10-17,binance,Binance pattern table 2020-26,,yes,FAIL
+T007,2026-10-23,unsorted,btc 15m after two down candles with an ask-heavy Binance book: buy Up,,yes,"FAIL (early read: 10 days to 11-02): 155 tr -63.84 at 3 USD grade C, day t -1.41, P(Up) 0.46 vs 0.56 opposite sign"
+T008,2026-10-24,direction_pattern,candle shape table,,no,FAIL
+T009,2026-10-18,direction_pattern,filters on pattern tables,14,yes,FAIL
+T010,2026-10-23,direction_pattern,12 factors on 15m UU/DD,12,yes,FAIL
+T011,2026-10-22,execution_maker,bid at winner low after pattern,24,yes,FAIL
+T012,2026-10-22,path_intracandle,buy side that rose early,4,yes,FAIL
+T013,2026-10-11,exit,17 exit rules on book bids,34,yes,FAIL
+T014,2026-10-17,cross_market,bottom/top designs,8,yes,FAIL
+T015,2026-10-22,binance,funding rotation,3,yes,FAIL
+T016,2026-10-30,other,"long shot, rewards, rebates",,yes,"FAIL, non-crypto rewards candidate"
+T017,2026-10-24,direction_pattern,pre-open head start vs book,32,yes,FAIL
+T018,2026-10-23,volatility,ladder implied vol forecast,2,yes,"PASS 4 h, FAIL 24 h"
+T019,2026-10-25,speed_latency,what leads BTC at 1 s,,no,FAIL
+T020,2026-10-24,execution_maker,maker with the price,12,yes,FAIL
+T021,2026-10-20,microstructure,"walls, liquidations, thin book",12,yes,FAIL
+T022,2026-10-23,unsorted,"skip the hours, volatility and move sizes where each paper bot lost",,yes,"shadow loss-filters 10-22, EARLY read 11-13 (data mostly to 11-02): card met only big_move_reversal eth (skip 144 tr -188, p .006, 12/19 d; not significant after 15-arm correction) + selling_climax_loose/pattern_price_table_wide_above on 2 days, 3-8 skips (NOT SHOWN); 12 arms no; average_price_futures_m10 filter cost +1683"
+T023,2026-10-21,path_intracandle,"path matching, 11 methods",11,yes,FAIL
+T024,2026-11-04,path_intracandle,running candle gap bought before open,3,yes,FAIL
+T025,2026-10-20,direction_pattern,"pattern table, adaptive switch or pause",,yes,FAIL
+T026,2026-10-23,direction_pattern,pattern table with real entry price,240,no,FAIL
+T027,2026-10-22,direction_pattern,best Up/Down cell per pattern,,yes,FAIL
+T028,2026-11-04,direction_pattern,"continue or reverse probability, real price, not sealed",3,no,FAIL
+T029,2026-10-24,direction_pattern,"probability tree 4 roots x 11 factors, nodes",2927,no,FAIL
+T030,2026-10-30,big_move_reversal,big_move_reversal on other coins and frames,,yes,"PASS sol 5m only, needs forward test"
+T031,2026-10-10,direction_pattern,randomness meters x pattern gate,25,yes,FAIL
+T032,2026-10-20,direction_pattern,5 turning signs,5,yes,FAIL
+T033,2026-10-10,direction_pattern,pre-open state predicts reversal,,yes,FAIL
+T034,2026-11-01,adaptive,strategy lifetime and rotation,,no,FAIL
+T035,2026-10-27,sizing,bigger on winning days,28,yes,FAIL
+T036,2026-10-22,speed_latency,buy stale Polymarket asks after a Binance move,,yes,stale_quote_monitor_realistic copy: FAIL (early read: 7468 fills -1040 grade D)
+T037,2026-10-25,execution_maker,row-copy bid bot,1,no,FAIL
+T038,2026-11-04,speed_latency,TWAP rule variants at real prices,,yes,FAIL
+T039,2026-10-23,direction_pattern,"UU/DD split by result, Binance path",,no,FAIL
+T040,2026-10-21,speed_latency,"venue lead-lag, stale ask",,yes,"FAIL, near miss"
+T041,2026-10-23,direction_pattern,buy like past winners,4,yes,FAIL
+T042,2026-10-18,cross_market,other markets lead BTC,,yes,FAIL
+T043,,direction_pattern,"wicks, body, range place",22,,FAIL
+T044,,direction_pattern,"Dow, Gann levels",11,,FAIL
+T045,,direction_pattern,features to next 2-3 candles,132,,FAIL
+T046,,direction_pattern,Wyckoff events,40,,FAIL
+T047,,direction_pattern,buy predicted candle future,132,,FAIL
+T048,,path_intracandle,path bots replayed,36,,FAIL
+T049,,adaptive,winning patterns carry to next period,,,FAIL
+T050,,direction_pattern,late cheap reversals,5,,FAIL
+T051,,wallets_flow,push at the cross and early signs,7,,FAIL
+T052,,wallets_flow,flow sign x pattern x time x price,33,,FAIL
+T053,,wallets_flow,copy winners 2-15 s later,,,FAIL
+T054,,wallets_flow,"whales add to next vol, follow direction",,,FAIL
+T055,,paper_bot_read,pattern_price_table_wide official read,1,,FAIL
+T056,,paper_bot_read,average_price_futures m10 official read on paper fills,1,,"PASS on paper, FAIL at reachable prices 11-03"
+T057,,paper_bot_read,average_price_futures m05last official read,1,,PASS on paper
+T058,,paper_bot_read,average_price_spot official read,1,,FAIL
+T059,,paper_bot_read,wider limit forward read,3,,FAIL
+T060,2026-11-04,path_intracandle,"gate pass rate vs gate price, descriptive, dev only",235,yes,not recorded
+T061,2026-11-04,direction_pattern,"gates of earlier candles (price x time, 3 layers and pairs) vs next candle at its T-5 price",550,yes,"LEAD only: singles none, pairs 19 vs 7.6 by chance, T-2 first-minute low"
+T062,2026-11-05,execution_maker,"tip order: per terminal pair the best side and limit 0.40..0.55, alive T-5..T+60, learned on first half of dev",12800,yes,"FAIL on dev read days, -6.16 %/USD at upper-bound fills, 4810 fills, 29 days"
+T063,2026-11-06,audit,independent per-bot per-day audit of every paper bot from its current version start to 11-06; re-priced btc 5m fills at prints >= decision+3 s +1 c,1,no,"average_price_futures m05/m10 FAIL at grade C (-2149/-1076); big_move_reversal paper eth -207 in 11-03..06, NOT SHOWN; every other bot NOT SHOWN or early look; no PASS"
+T064,2026-11-09,big_move_reversal,big_move_reversal only after UU (buy Down) earns after fee on unseen days; read at 1638 trades or 2027-01-26,1,yes,"early read: UU 167/1638, won 58.1% vs be 53.2%, net +160.6 (+9.6%/USD grade B), day t +0.80, 4+/1-, without best day +34; detectable edge ~9.5 pts"
+T065,2026-11-09,maker_entry,"big_move_reversal signal, cheap limit 0.40/0.30/0.20 from candle start to end",18,yes,"FAIL 0/6: fills win about their price (UU 38.4/28.2/19.8 vs 40/30/20, DD 38.4/29.2/19.9), all nets <= 0, fills 429-706 >= needed for 5-pt edge; UU halves flip +/-"
+T066,2026-11-09,maker_entry,"cheap limit 0.40/0.30/0.20 from candle start on every k2-4 pattern, btc 5m",504,yes,FAIL: 0 cells selected at T+300 and T+180; holdout positive 9/168 (T+300); no-pattern bids lose every side/price (fills win ~2-3 points under price); T+60 one cell UUUD Up 0.20 holdout +280 p 0.114 not significant
+T067,2026-11-09,big_move_reversal,"big_move_reversal rule + 5 post-hoc sub-splits on unseen pre-bot days 08-14..10-03 btc/eth, grade C prints",12,yes,"NOT SHOWN: unseen 08-14..10-03 all signals btc 1102 tr 53.2% vs 54.1% be -188 (C) / +22 (C0); eth 976 tr 54.7% vs 54.4% +55 (C) / +244 (C0), t 0.18/0.81; pooled primary t 0.31 fails; grade C print selection inflates eth (printed 56.8% vs unprinted 49.1%); H1 reversed, H2 block only, H3 none, H4 eth weekend LEAD, H5 eth>btc holds in sign"
+T068,2026-11-09,direction_pattern,"T-2 Up price <0.25 in first minute -> next Up (T061 lead), holdout 10-13..11-04",3,yes,"FAIL: holdout 10-13..11-04 2783 trades 50.0% won vs 53.5% be, -1821 (-6.5%/USD), day t -3.19; dev also -6.4%"
+T069,2026-11-09,microstructure,"pre-open BUY flow imbalance of the new btc 5m market beats the last pre-open price (Brier), then money",2,yes,"FAIL: holdout Brier price 0.24973 vs price+flow 0.24979 (worse), coef -0.047; follow -1107 t -2.40, fade -1529 t -2.87"
+T070,2026-11-09,big_move_reversal,"running-candle reversal only (DU->Down, UD->Up, |z|>=1 at T-120), finished candle ignored",4,yes,"FAIL: DU+UD btc unseen 08-14..10-03 n 1036 50.2% vs 52.9%, -561 (-5.4%/USD) t -1.92; eth ledger books n 746 51.9% vs 52.3% -77; DU cell sign flips between periods"
+T071,2026-11-09,big_move_reversal,"big_move_reversal earns only in thin-liquidity conditions (weekend, 03-07 UTC, spread>=2 ticks); forward read of running paper ledgers",4,yes,"early read: THIN 135/1250, won 54.1% vs be 53.7%, net +9.3 (+0.7%/USD grade B), day t +0.11, 3+/2-, no weekend yet; profit gone without best day"
+T072,2026-11-09,direction_pattern,"pattern table + move size, vol regime, shape, randomness, clock, learned switch (logistic, GBT) vs the pre-open price on btc/eth 5m",18,yes,"FAIL: holdout 10-13..11-09 btc/eth no model beats the pre-open price on Brier (M1 -0.00015/-0.00070, M2 -0.00042/-0.00069, M3 without price -0.0065/-0.0044); money all 12 cells -6 to -11 %/USD, day t -2.9..-6.0; reversal rate by vol tercile 0.50 everywhere"
+T073,2026-11-09,direction_pattern,"master pattern table btc/eth 5m k2-6 x 8 decision times x price band, all-signal pricing, EB shrinkage toward the price; dev-selected cells on holdout; bid vs taker; skip rules; cross-frame",10000,yes,"FAIL: btc 7348 / eth 7352 dev cells; tau~0 (no true between-cell spread beyond sampling); eth 0 cells selected; btc 6 dev-selected late-favourite cells lose on holdout pooled -129 (t -1.39, 1/6 positive); every decision time x price band loses 1-5 c vs price+fee on dev and holdout; resting bids filled 46-49% vs bid ~0.49-0.50, unfilled win 70-79%; cross-frame 24 cells all <=0"
+T074,2026-11-09,reversal,early cheap side 0.40/0.30/0.20: marks that separate reversals; logistic price+marks money test,3,yes,"FAIL money: test -7.9%/USD day t -2.48 (3668 picks); marks real but small: Brier 0.19792->0.19744; at 0.40 Binance near open +2.5..4 pts, last-10s turn +2.3..3.1, flow turn +3.5..3.7, before costs"
+T075,2026-11-09,reversal,"early reversal rule (3 of 4 marks) at 0.40, paper fill +0.25 s, forward",1,yes,"early read: SIGNAL 0.40 +0.25 s 138/600, won 41.3% vs be 41.5%, net -9.4 (-0.7%/USD grade B), day t -0.04, 3 days 11-10..11-12; control all-trigger 0.40 -11.1%/USD"
+T076,2026-11-10,direction_pattern,hidden waves (K=2/3 strongest cycles 1-30 min of last 30/60 min BTC) extended to the next 5m candle,4,yes,"FAIL: waves fit the past (in-window R2 0.32-0.68) but forecast nothing: corr with next 5m Binance move +0.002..+0.008, sign = winner 50.1-50.7%, Brier no better than price, money -11..-12.5%/USD t -4.5..-5.2"
+T077,2026-11-10,feature_tables,"14 one-input tables x 7 decision times, Sep build / Oct test, real print entries",98,yes,"FAIL 0/98: Sep chose a trade in only 6 table-times (Sep after-fee profit <=0 almost everywhere); Oct: absorption -3.7..-29%, candle-move@240 ~0; informative but priced: buyshare60 (Up 64/33%), candle move, 1h move, day position at late times; bins with wins above price after fee: Sep 10/295, Oct 30/295, not the same"
+T078,2026-11-10,feature_tables,"3-input pattern table (buy share 60 s x previous candle x 1 h move), 27 cells, decision -60/0 s",2,yes,"FAIL: -60 s Oct 4,106 trades 51.0% -1,180 (-2.9%/USD, t -1.77 NOT SHOWN); 0 s 3,425 trades 49.8% -1,864 (-5.4%, t -4.04 FAIL). Some cells keep their Up% (0 s: low buy/low prev/high 1h 38.6%->38.6%) but are priced"
+T079,2026-11-10,feature_tables,"sequence tables per input (buy/sell, volume, range, move size, absorption), patterns of 2-4 candles, decision at open",15,yes,"FAIL: 5 sequence tables x k2-4, patterns Up% 45-55% (Sep) with few repeating; Sep-chosen trades all lose in Oct (-1.0..-8.4%/USD); buysell k2 SB 52.5->52.6%, BS 46.9->48.2% stable but priced"
+T080,2026-11-10,feature_tables,sequence tables extended to 5 and 6 candles,10,yes,FAIL: k5/k6 sequence tables: wider Up% ranges (to 31-70%) only in small patterns; Sep-chosen trades lose in Oct in all 10 (-0.6..-6.7%/USD)
+T081,2026-11-10,feature_tables,"agreement of 5 sequence tables (+ the Up/Down pattern table) per length 2-6, Sep votes, Oct counts",12,no,"FAIL/no pattern: unanimous groups small (all-Up 0-137, all-Down 17-1,010 of 8,924), right 48-62% and sign flips by length (k2-3 +, k4-6 -); majority in mixed candles 49.7-51%"
+T082,2026-11-10,direction_pattern,"multi-table voting improved: money vote, shrunk de-biased weighted vote with price margin, 3-level letters, T-60, price band, reliability gate; btc Sep->Oct->Nov 1-4, eth replication",30,yes,"FAIL: all variants x k2-4 negative in October except baseline V0 k3 +153 (273 tr, t 0.85), which loses Nov 1-4 (-112) and on eth (-107); weighted/margin variants -5 to -9 %/USD; score as direction 51.1% btc / 50.8% eth, about 2.5 points under break-even"
+T083,2026-11-13,speed_taker,"average_price_futures m10 on one-process fast path, primary D025 paper fills",24,yes,"NOT_EVALUABLE (card: CHECK 93.6% < 95%, book lag 11-02 21-23Z); early read: 257/800 fills, 2 days; m10 D025 +232 grade D/B-, day t 3.28 on 2 days; never reached read"
+T084,2026-11-13,maker_entry,eth big_move_reversal maker bid 0.51 (A) or ask-filtered 0.50 (B) beats REF 0.50 by 3 pts/USD,3,yes,"NOT SHOWN, early read: 2 days, REF 11 fills (needs 14 d + 120); A -0.24 (4 fills), B +3.00 (3 fills), grade E; data ends 11-02"
+T085,2026-11-13,cross_frame_pair,"btc 15m vs third 5m child anti-range pair, taker leg1 + maker leg2, k180",3,yes,"NOT SHOWN, early read: 2 days, 45/400 filled pairs k180; net +40.10, +8.91 c/sh vs ctrl -0.52, day t 1.50 (<2), leg2 grade E; data ends 11-02"
+T086,2026-10-25,execution_maker,"forward replay L1 DUUD->Down 0.50, L2 UD->Up 0.40 z>=1, REF big_move_reversal 0.50",3,yes,"NOT SHOWN (early read: data 10-26..11-01 only): L1 +15 69 fills, L2 -7.5 10 fills, REF -9 109 fills, grade E; card FAIL all 3"
+T087,2026-10-19,execution_maker,btc 5m UUD -> pre-open bid Up 0.50,1,yes,"NOT SHOWN (EARLY, 96<400 fills): -120 grade E, below taker ref -10.6; day t -0.87"
+T088,2026-10-21,execution_maker,15m 5 coins UU/DD -> 0.50 reversal bid slots :00/:15/:30,1,yes,"NOT SHOWN (EARLY): +15 grade E on 275 fills/2107 signals, day t 0.25<2, strict +9; control :45 -15"
+T089,2026-11-01,late_favourite,btc 15m late favourite ask 0.90-0.97 E-120..E-30,4,yes,"NOT SHOWN (EARLY, 76<300): MAIN -21.29 grade B, won 88.2% vs BE 93.2%, binom p 0.97; card FAIL"
+T090,2026-10-24,direction_pattern,15m UD in ACTIVE 4h block -> taker Down,3,yes,"NOT SHOWN (EARLY, 20 primary): all 4 conditions fail; primary -17.85 c/sh grade B, replica -74.8, control btc +4.6 c/sh"
+T091,2026-10-23,volatility,skip ladder-forecast CALM 4 h blocks improves average_price_first arms (shadow),11,yes,"early read: 0/6 average_price_first arms pass; average_price_futures_m10 FAIL (CALM blocks +2049); average_price_futures_m05 p .067 NOT SHOWN; average_price_spot 1 day NOT SHOWN; LEAD near_certain_late_buy taker/z25 CALM skip p .003/.005 (reported-only arms); 4 h forecast fwd +8.5% MSE, CI incl 0"
+T092,2026-10-23,filters,"14 pre-entry skip rules for paper bots (shadow), Holm",14,yes,"early read: 0/14 pass; R7 average_price_futures_m10 btc_age>=795 P1+P2 met, p .004 vs Holm .0036 (NOT SHOWN); 6 rules have 1 day only (NOT SHOWN); rest FAIL"
+T093,2026-10-24,paper_realism,"11 realistic copies judged on each original's own bar (average_price_futures_realistic, selling_climax_realistic, near_certain_late_buy_realistic, reversal_bid_15m_realistic, big_move_reversal_realistic, stale_quote_monitor_realistic read; 5 cancelled)",11,yes,early read: average_price_futures_realistic m10 +425 NOT SHOWN z 0.88; m05/m05last FAIL; selling_climax_realistic FAIL; near_certain_late_buy_realistic taker FAIL (loss 7.3%); reversal_bid_15m_realistic NOT SHOWN (E); big_move_reversal_realistic INSUFFICIENT; stale_quote_monitor_realistic FAIL; 5 cancelled
+T094,2026-10-24,regime_filter,"R1 average_price_spot CALM block, R2 near_certain_late_buy D1 15m gate (gated copies)",6,yes,FAIL card all 6 units (early read: 10-25..11-02)
+T095,2026-10-24,loss_filter,"16 filter units on big_move_reversal btc/eth, pattern_price_table k3, pattern_price_table_wide at30 gated copies",16,yes,FAIL card all 16 units; best big_move_reversal eth vol_mid Holm 0.064
+T096,2026-11-14,flow_imbalance,"taker_flow_240s (4-min Binance taker imbalance >=0.70, buy at 240-280 s, 0.50-0.65) profits on unseen btc 5m days",3,yes,"NOT SHOWN: C 34 tr 22 d +14.79 (+15.2%/USD) day t 1.15, 14/8 days, w/o best +8.73, halves +21.2/-6.4; no-limit S1 -26.8"
+T097,2026-11-14,no_return_z,"no_return_zscore eth_5m (|z spot vs PTB|>=2, edge>=0.03) profits on unseen days",2,yes,"NOT SHOWN: C 22 tr 4 d -1.00 (-1.4%/USD) day t -0.26; B -4.76, D -4.11; window 09-21..09-30 only"
+T098,2026-11-14,twap_model,"average_price_futures m10 (60s-avg model vs ask, margin 0.10) profits on unseen btc 5m days",2,yes,"NOT SHOWN: 773 grade-C fills (limit kept) +1149 (+14.9%/USD) day t 1.66, 8/3 days, but fills <0.20 (66) carry +918; >=0.20 +231; no-limit convention +554 t 0.62 5/6 days"
+T099,2026-11-14,near_certainty,"near_certain_late_buy taker |z|>=3 (and maker 0.99) profits on unseen days, 4 coins x 5m/15m",4,yes,NOT SHOWN leaning negative: taker z>=3 grade C 389 fills -275 (-7.1%/USD) t -1.73 3/8 days; maker first-print C 504 -232 t -1.55; maker E loose upper bound 5907 -646 t -3.39 1/10 days
+T100,2026-11-14,near_certainty,daily_hit_98 last_2h (daily hit markets side >=0.98 at B=end-2h) profits on unseen days,2,yes,"NOT SHOWN: 479 eligible all won, but only 8 grade-C fills +0.36; backtest-replica F +7.74 on 432; 4,895 trades needed"
+T101,2026-11-14,twap_model,average_price_futures m10 decisions with grade-C fill price < 0.20 profit after fees; model beats cheap-only controls,4,yes,not recorded

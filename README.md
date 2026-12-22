@@ -1,0 +1,108 @@
+# Polymarket paper bots
+
+Paper-trading bots for Polymarket crypto Up/Down markets (5m, 15m, 1h, 4h).
+
+**None of these bots has a proven profit.** 162 paper bots and variants (about 192,000 paper trades, where the
+same signal counts once per variant) were measured
+in the wider project behind this code. The total was a loss, and in the final review no bot passed its test. The code
+is for learning and for testing ideas honestly. It is not financial advice.
+
+The full research behind it - about 100 tests, what failed and why - is in [`research/`](research/README.md),
+with a trader's guide in [`research/GUIDE.md`](research/GUIDE.md).
+
+- Paper only. There is no order code, no trading wallet and no API key anywhere in this repository.
+- Every bot refuses to start unless `PAPER_SAFE=1` is set.
+- Only public data is read: Polymarket gamma, order book and trades, and Binance prices.
+
+## Install
+Python 3.11 or newer.
+
+Linux / macOS:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Windows PowerShell:
+
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+## Run
+Start the result collector first. The bots in `bots/` need it to settle their trades. The first results can take a
+minute or more to appear.
+
+    cd bots
+    python truth_collector.py --hours 2
+
+Then open a second terminal in the repository folder, activate `.venv` again, run `cd bots` and start a bot.
+Linux / macOS:
+
+    PAPER_SAFE=1 python average_price_futures.py
+
+Windows PowerShell:
+
+    $env:PAPER_SAFE = "1"; python average_price_futures.py
+
+The bots in `bots/` write their ledgers to `data/`, one JSON row per event. Set `PMBOTS_DATA` to use another folder.
+Tested on Windows 11. Linux and macOS should work but this version was not run there.
+
+## Bots
+| File | Idea |
+|---|---|
+| `average_price_futures.py` | Model of the 60 s average settlement price, using Binance futures as the current price |
+| `average_price_spot.py` | Same model with spot price and volatility x 1.3 |
+| `average_price_speed_test.py` | Same rule on websockets, filled again at several delays to measure what speed is worth |
+| `near_certain_late_buy.py` | Buys the near-certain side in the last seconds. **Does not run now**: its public price stream was retired |
+| `two_candle_reversal.py at_open` / `two_candle_reversal.py before_open` | Two equal candles, then buy the reversal |
+| `big_move_reversal.py` | `before_open` only after a large enough move |
+| `big_move_reversal_guarded.py` | `big_move_reversal` with cost guards |
+| `big_move_reversal_sol.py`, `big_move_reversal_alts.py` | The same rule on SOL, and on XRP / DOGE / BNB / HYPE |
+| `pattern_price_table.py`, `pattern_price_table_wide.py` | Price-cap table by candle pattern (`pattern_price_table_wide` reads the ledger of `pattern_price_table`) |
+| `late_favourite.py` | Buys the late favourite at 0.90 to 0.97 (settles by itself, no collector needed) |
+| `reversal_bid_15m.py`, `up_up_down_bid_5m.py` | Resting bids at 0.50 before the open |
+| `pattern_limit_bids.py` | Resting bids by candle pattern, with a queue model (`pattern_limit_bids_cells.csv` holds its table) |
+| `active_hours_down_15m.py` | Buys Down after Up-Down in active hours. Needs `data/market_class.json`: `{"block": <UTC start of the 4 h block>, "class": "CALM"/"MID"/"ACTIVE"}`. Without it the bot only logs skips |
+
+`engine/` is a separate event-driven engine with strategy plug-ins. It writes to `engine/bot/state/`. Run it from the
+repository folder, not from `bots/`:
+
+    PAPER_SAFE=1 python engine/bot/run_paper.py --strategies big_move_reversal --coins btc,eth
+
+Windows PowerShell:
+
+    $env:PAPER_SAFE = "1"; python engine/bot/run_paper.py --strategies big_move_reversal --coins btc,eth
+
+Each bot is named after its strategy. In `research/paper_bots.csv` a name ending in `_gated` had an extra filter and one
+ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rule is not documented here.
+
+## Coming next
+This is the first part. More bots and experiments from the same project will be added in the coming days, after each
+one is cleaned and checked. That is why `research/paper_bots.csv` lists bots whose code is not here yet.
+
+## What the paper results do not show
+- A paper fill assumes the shown size was still there. Real orders can be rejected when the price has moved.
+- Taker fee is modelled as `0.07 * p * (1 - p)` per share. Check the current fee before you rely on it.
+- Trade prints arrive late. Using them at their own timestamp gives look-ahead.
+
+Check that using Polymarket is legal where you live.
+
+## Support this work
+This is independent research. Everything here is free and stays
+free: the code, the test registry and the results, including the ones that failed.
+
+If it saved you time, money or a bad trade, a small donation helps to continue the research and to find and test
+bots and tools that really help traders. Any amount helps. A donation is a gift: it buys no signals, no returns
+and no promise of profit.
+
+| Coin | Network | Address |
+|---|---|---|
+| USDC | Solana | `GfwMKzJGQEe5RLgXDcsfjNPCS21iavuWR5QpdCyVEQzq` |
+| USDC.e (bridged USDC) | Polygon | `0xbeacb6e9860aE2FDA24e1C38497434501Fef911a` |
+
+Send only the listed coin on the listed network. Transfers cannot be reversed. These addresses appear only in this
+file, so ignore any other address sent to you in an issue or message.
+
+## License
+MIT. See [LICENSE](LICENSE).
