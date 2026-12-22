@@ -2,6 +2,11 @@
 
 Paper-trading bots for Polymarket crypto Up/Down markets (5m, 15m, 1h, 4h).
 
+I ran 162 paper bots on these markets. 101 lost, 60 gained, one ended at zero, and no gain is proven. This repository has
+the code of the newer ones, the results of all of them, and what I learned from the failures.
+
+![Net paper result of each of the 162 bots, sorted from worst to best](research/results.png)
+
 **None of these bots has a proven profit.** 162 paper bots and variants (about 192,000 paper trades, where the
 same signal counts once per variant) were measured
 in the wider project behind this code. The total was a loss, and in the final review no bot passed its test. The code
