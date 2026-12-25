@@ -15,6 +15,7 @@ it may save you some time.
 | `trials.csv` | one row per test: date, idea family, idea, number of variants, whether the rule was fixed before the data was read ("sealed"), verdict |
 | `paper_bots.csv` | the paper bots and their arms (arm `ALL` is the bot total): days, trades, stake, net, % per USD, day t-statistic, days up/down, net without the best day, fill grade, verdict |
 | `paper_bots_by_day.csv` | the same bots, one row per bot and UTC day |
+| `delay_ladder_signals.csv` | `average_price_speed_test`: the same signals priced at seven delays, one row per signal and delay |
 | `GUIDE.md` | basics, weaknesses, challenges and what a trader needs |
 
 Money figures are in USD. All of them are paper (simulated).
@@ -85,6 +86,32 @@ Money figures are in USD. All of them are paper (simulated).
     a standard model, with about 15% lower error on the test window. A later forward
     check was smaller and not significant. It did not work over 24 hours. It
     forecasts volatility, not direction, and is not a trading rule.
+
+## Same signals at every delay
+
+`delay_ladder_signals.csv` holds 782 signals from `average_price_speed_test` (1-2 November), each priced at
+0 to 1,000 ms. "All fills" is what the bot reports. "Same signals" keeps only the signals that filled at every delay.
+
+| delay | m10 all fills | m10 same 116 signals | m05 all fills | m05 same 174 signals |
+|---:|---:|---:|---:|---:|
+| 0 ms | 308, +9.8% | +2.6% | 352, +10.0% | +4.0% |
+| 150 ms | 257, +5.8% | +1.7% | 310, +8.8% | +4.7% |
+| 250 ms | 230, +9.8% | +2.3% | 278, +6.7% | +4.4% |
+| 350 ms | 199, +10.0% | +2.5% | 259, +8.8% | +4.3% |
+| 500 ms | 166, +7.4% | +2.7% | 222, +3.7% | +4.3% |
+| 750 ms | 137, +5.5% | +3.0% | 195, +3.5% | +3.9% |
+| 1,000 ms | 120, +0.8% | +1.1% | 181, +4.1% | +4.5% |
+
+On the same signals the return hardly changes with delay, and the average fill price does not get worse. The drop in
+"all fills" comes from the orders that stop filling. For m10, 189 of 308 signals were no longer fillable at 1,000 ms;
+at 0 ms they made +15.2%, against +2.2% for those still fillable. The gap in win rate (64.0% against 59.7%) is within
+noise, and so is every return here. The same-signals group is itself selected, because the price stayed inside the
+limit, so this does not show that delay is harmless.
+
+Notes: level D fills, less than two days. The last hours of 2 November are left out because the local order book
+lagged, so counts differ slightly from `paper_bots.csv`. Signals are in random order, and market time and side are
+left out on purpose. `m05last` is dominated by one 1-cent long shot (+989 USD), so its totals mean nothing.
+Two signals have no recorded result.
 
 ## Honest limits
 
