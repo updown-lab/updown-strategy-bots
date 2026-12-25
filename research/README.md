@@ -16,6 +16,7 @@ it may save you some time.
 | `paper_bots.csv` | the paper bots and their arms (arm `ALL` is the bot total): days, trades, stake, net, % per USD, day t-statistic, days up/down, net without the best day, fill grade, verdict |
 | `paper_bots_by_day.csv` | the same bots, one row per bot and UTC day |
 | `delay_ladder_signals.csv` | `average_price_speed_test`: the same signals priced at seven delays, one row per signal and delay |
+| `EARLIER_STUDIES.md` | eleven older studies on Binance and Polymarket, summarised |
 | `GUIDE.md` | basics, weaknesses, challenges and what a trader needs |
 
 Money figures are in USD. All of them are paper (simulated).

@@ -79,6 +79,19 @@ Windows PowerShell:
 
     $env:PAPER_SAFE = "1"; python engine/bot/run_paper.py --strategies big_move_reversal --coins btc,eth
 
+## Tools
+`tools/` holds two recorders. They only read public data, need no result collector and write to `data/`. Add `--once` for a
+single snapshot.
+
+    python tools/funding_scanner.py --once
+    python tools/price_ladder_collector.py --once
+
+| File | What it records |
+|---|---|
+| `funding_scanner.py` | Funding rates of BTC, ETH, SOL and XRP on five exchanges, and the widest gap |
+| `price_ladder_collector.py` | Polymarket "above" and "between" price markets, with two consistency checks |
+
+## Names
 Each bot is named after its strategy. In `research/paper_bots.csv` a name ending in `_gated` had an extra filter and one
 ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rule is not documented here.
 
