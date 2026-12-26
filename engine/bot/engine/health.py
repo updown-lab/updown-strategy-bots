@@ -15,7 +15,10 @@ class Heartbeat:
         if extra:
             d.update(extra)
         tmp = self.path + '.tmp'
-        with open(tmp, 'w') as f:
-            json.dump(d, f)
-        os.replace(tmp, self.path)
+        try:
+            with open(tmp, 'w') as f:
+                json.dump(d, f)
+            os.replace(tmp, self.path)
+        except OSError:                      # another program has the file open (Windows); the next write comes in seconds
+            pass
         return d

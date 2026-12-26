@@ -47,7 +47,8 @@ def books(tk):
     out = {}
     for x in b:
         side = 'Up' if x.get('asset_id') == tk['Up'] else 'Down'
-        out[side] = sorted((float(a['price']), float(a['size'])) for a in x.get('asks', []))
+        out[side] = sorted((float(a['price']), float(a['size'])) for a in x.get('asks') or []
+                           if a.get('price') and a.get('size') and 0 < float(a['price']) < 1)
     return out if len(out) == 2 else None
 
 
@@ -70,7 +71,10 @@ def main():
     toks, done, opn = {}, set(), {}          # opn: key -> trade row awaiting settlement
     try:                                      # resume after a restart
         for l in open(LED):
-            r = json.loads(l)
+            try:
+                r = json.loads(l)
+            except ValueError:               # half-written line after a crash
+                continue
             if r['ev'] in ('TRADE', 'MISSED'):
                 done.add((r['arm'], r['c'], r['f'], r['T']))
                 if r['ev'] == 'TRADE':

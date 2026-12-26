@@ -291,9 +291,12 @@ def main():
                 wr({'ev': 'SETTLE', 'key': key, 'arm': o['arm'], 'T': o['T'], 'side': o['side'], 'winner': w, 'won': won,
                     'vwap': o['vwap'], 'pnl': round(o['shares'] * won - o['usd'] - o['fee'], 6)})
                 del openp[key]
-        with open(HB + '.tmp', 'w') as f:
-            f.write(str(sec))
-        os.replace(HB + '.tmp', HB)
+        try:
+            with open(HB + '.tmp', 'w') as f:
+                f.write(str(sec))
+            os.replace(HB + '.tmp', HB)
+        except OSError:                      # another program has the file open (Windows)
+            pass
 
 
 if __name__ == '__main__':

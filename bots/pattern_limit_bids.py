@@ -14,6 +14,7 @@ Execution: decision -> +0.5 s the order is live (post-only, tick and min size ch
 IO: demand-driven subscriptions, one socket per timeframe plus one for the results, merged into one exchange-time stream.
 Usage: PAPER_SAFE=1 python pattern_limit_bids.py      |  python pattern_limit_bids.py report
 """
+import gzip, shutil
 import os, sys, json, time, heapq, threading, logging, socket, queue, subprocess, collections, csv, glob, re, struct
 from paths import DATA_DIR, CODE_DIR
 import datetime as dt
@@ -857,12 +858,17 @@ class Ledger:
         self.f.flush()
 
 
-def gz_later(path):
+def gz_file(path):
     try:
-        subprocess.Popen(NICE + ['gzip', '-f', path], stdout=subprocess.DEVNULL,
-                         stderr=subprocess.DEVNULL)
-    except Exception:
-        pass
+        with open(path, 'rb') as src, gzip.open(path + '.gz', 'wb', 6) as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        os.remove(path)
+    except Exception as e:
+        log.error('gzip: %s' % type(e).__name__)
+
+
+def gz_later(path):
+    threading.Thread(target=gz_file, args=(path,), daemon=True).start()
 
 
 def quiet(now):
@@ -1045,6 +1051,11 @@ PENDING_S = 45
 CHUNK = 24
 SOCKOPT = ()   # no SO_RCVBUF: setting it turns off TCP autotuning
 log = logging.getLogger('pattern_limit_bids')
+
+
+def brief(e):
+    """error text for the log; a file error is reduced to its type, because its text holds the full path"""
+    return type(e).__name__ if isinstance(e, OSError) and e.filename else str(e)
 # demand-driven subscriptions
 PRE_BOOK = 6                        # s before an open: BOOK mode (the decision and the ack need the full ladder) ...
                                     # time to connect and get the first frame
@@ -1099,7 +1110,7 @@ def fetch(tf, T, coins):
         r = _SESS[0].get(GAMMA, params=[('slug', s) for s in want] + [('limit', 20)], headers=HDR, timeout=10)
         evs = r.json() if r.status_code == 200 else []
     except Exception as e:
-        log.error('gamma %s %d: %s' % (tf, T, str(e)[:80]))
+        log.error('gamma %s %d: %s' % (tf, T, brief(e)[:80]))
         try:
             _SESS.pop().close()
         except Exception:
@@ -1325,7 +1336,7 @@ class Conn:
             self.ws.send(json.dumps(obj))
             return True
         except Exception as e:
-            log.error('%s %s: %s' % (self.name, what, str(e)[:80]))
+            log.error('%s %s: %s' % (self.name, what, brief(e)[:80]))
             return False
 
     def sub_done(self, toks):
@@ -1648,7 +1659,7 @@ def market_roller():
         try:
             roll_markets(time.time())
         except Exception as e:
-            log.error('markets: %s %s' % (type(e).__name__, str(e)[:120]))
+            log.error('markets: %s %s' % (type(e).__name__, brief(e)[:120]))
         time.sleep(1)
 
 
@@ -1660,7 +1671,7 @@ def roller():
             for cn in CONNS.values():
                 cn.health(now)
         except Exception as e:
-            log.error('roller: %s %s' % (type(e).__name__, str(e)[:120]))
+            log.error('roller: %s %s' % (type(e).__name__, brief(e)[:120]))
         time.sleep(0.5)
 
 
@@ -2089,7 +2100,7 @@ def main():
                 lag = 0.0                       # no wall-clock tick; the stream (stamps, PONGs) moves the clock
                 MG.release(E, now)              # (after a reconnect the new frames carry the new times)
         except Exception as e:
-            log.error('engine: %s %s' % (type(e).__name__, str(e)[:160]))
+            log.error('engine: %s %s' % (type(e).__name__, brief(e)[:160]))
         if now - last['pub'] >= 0.2:
             last['pub'] = now
             publish(E)
@@ -2099,7 +2110,7 @@ def main():
                 try:
                     t.poll(E, now)
                 except Exception as e:
-                    log.error('truth %s: %s' % (os.path.basename(t.path), str(e)[:80]))
+                    log.error('truth %s: %s' % (os.path.basename(t.path), brief(e)[:80]))
         if now - last['flush'] >= 1:
             last['flush'] = now
             led.flush(); raw.df.flush(); bl.df.flush()
@@ -2137,7 +2148,7 @@ def main():
                     with open(HB_F, 'w') as f:
                         f.write(str(int(now)))
             except Exception as e:
-                log.error('status: %s' % str(e)[:80])
+                log.error('status: %s' % brief(e)[:80])
             if now - last['log'] >= 600:
                 last['log'] = now
                 log.info('status %s' % json.dumps(st, separators=(',', ':')))
@@ -2149,7 +2160,7 @@ def main():
                 rep = subprocess.Popen(NICE + [sys.executable, os.path.abspath(__file__), 'report'],
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             except Exception as e:
-                log.error('report: %s' % str(e)[:80])
+                log.error('report: %s' % brief(e)[:80])
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ class Config:
     book_max_age_s: float = 1.0                    # local book older than this at the decision -> SKIP stale_book
     feed_silent_max_s: float = 3.0                 # no message from a feed for this long -> feed marked unhealthy
     binance_max_age_s: float = 2.0                 # last Binance trade older than this -> SKIP stale_binance
-    daily_loss_cap_usd: float = 1000000.0               # paper too: the engine stops trading for the UTC day
+    daily_loss_cap_usd: float = 1000000.0               # off by default (never reached); set a real limit before any other use
     max_open_positions: int = 100
     kill_file: str = os.path.join(HERE, 'state', 'KILL')
     ledger_path: str = os.path.join(HERE, 'state', 'ledger.jsonl')

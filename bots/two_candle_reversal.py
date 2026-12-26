@@ -10,7 +10,7 @@ Pattern logic: slot-exact last results, oldest first; UU -> Down, DD -> Up.
 Fill: 10 USD notional walked over the real asks (<= 0.999), fee 0.07 p (1-p) per share.  Settlement: official winner.
 PAPER ONLY: public gamma / CLOB REST / Binance REST + local truth files.  No keys, no orders.
 Usage: two_candle_reversal.py at_open|before_open [--dry MINUTES] | --status"""
-import os, sys, json, time, math, hashlib, threading, collections
+import os, re, sys, json, time, math, hashlib, threading, collections
 from paths import DATA_DIR
 import oslock as fcntl
 import datetime as dt
@@ -159,13 +159,19 @@ ERRC = collections.Counter()
 _err_last = {}
 
 
+def clean(msg):
+    """error text without file paths and IP addresses, so that a shared ledger does not show where it ran"""
+    s = re.sub(r"(['\"])(?:[A-Za-z]:[\\/]|/)[^'\"]*\1", '<path>', str(msg))
+    return re.sub(r'(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])', '<ip>', s)
+
+
 def err(kind, msg, **kw):
     ERRC[kind] += 1
     now = time.time()
     if now - _err_last.get(kind, 0) >= 300:
         _err_last[kind] = now
         try:
-            r = {'ev': 'ERROR', 'what': kind, 'msg': str(msg)[:300], 'count': ERRC[kind]}
+            r = {'ev': 'ERROR', 'what': kind, 'msg': clean(msg)[:300], 'count': ERRC[kind]}
             r.update(kw)
             wr(r)
         except Exception:
@@ -222,7 +228,7 @@ def books(tokens):
         r = SESS.post(BOOKS, json=[{'token_id': x} for x in toks], headers=HDR, timeout=5)
         t1 = time.time()
         if r.status_code != 200:
-            err('books_http', '%s %s' % (r.status_code, r.text[:120]))
+            err('books_http', '%s' % r.status_code)
             return None, t0, t1
         out = {}
         for b in r.json() or []:
@@ -250,7 +256,7 @@ def klines(coin, start_s, end_s):
             r = SESS.get(url, params={'symbol': sym, 'interval': '1m', 'startTime': int(start_s) * 1000,
                                       'endTime': int(end_s) * 1000 + 59999, 'limit': 1000}, timeout=6)
             if r.status_code != 200:
-                err('klines_http', '%s %s %s' % (url, r.status_code, r.text[:120]))
+                err('klines_http', '%s %s' % (url, r.status_code))
                 continue
             out = [(int(k[0]) // 1000, float(k[1]), float(k[4]), int(k[6])) for k in r.json()]
             return sorted(x for x in out if start_s <= x[0] <= end_s)

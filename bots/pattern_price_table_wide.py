@@ -121,9 +121,12 @@ def main():
             wr({'ev': 'SETTLE', 'key': key, 'T': o['T'], 'group': o['group'], 'side': o['side'], 'winner': w, 'won': won,
                 'price': o['price'], 'pnl': round(pnl, 6)})
             del openb[key]
-        with open(HB + '.tmp', 'w') as f:
-            f.write(str(int(time.time())))
-        os.replace(HB + '.tmp', HB)
+        try:
+            with open(HB + '.tmp', 'w') as f:
+                f.write(str(int(time.time())))
+            os.replace(HB + '.tmp', HB)
+        except OSError:                      # another program has the file open (Windows)
+            pass
         time.sleep(2)
 
 

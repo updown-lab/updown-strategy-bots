@@ -17,7 +17,11 @@ with a trader's guide in [`research/GUIDE.md`](research/GUIDE.md).
 
 - Paper only. There is no order code, no trading wallet and no API key anywhere in this repository.
 - Every bot refuses to start unless `PAPER_SAFE=1` is set.
-- Only public data is read: Polymarket gamma, order book and trades, and Binance prices.
+- Only public data is read: Polymarket gamma, order book and trades, and Binance prices. The funding tool also reads
+  Bybit, OKX, Bitget and Hyperliquid.
+- Bots write their data to a local folder and never delete it, so check the disk space now and then. `START` rows hold a
+  process number and a file hash; remove them if you share a ledger.
+- The entry times and signals are public. With real money, other traders could see such orders coming.
 
 ## Install
 Python 3.11 or newer.

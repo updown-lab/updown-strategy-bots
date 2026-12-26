@@ -25,7 +25,7 @@ class Fill:
 
 def walk_asks(asks: List[Tuple[float, float]], usd: float, coef: float = 0.07, max_px: float = 0.999, min_size: float = 0.0) -> 'Fill|None':
     """Walk ask levels (price, size) ascending until `usd` notional is used. Same arithmetic as two_candle_reversal (verified: reproduces every paper vwap/pnl to 0.0000)."""
-    asks = sorted((float(p), float(s)) for p, s in asks if float(p) <= max_px and float(s) > 0)
+    asks = sorted((float(p), float(s)) for p, s in asks if p and s and 0 < float(p) <= max_px and float(s) > 0)
     left = usd; shares = 0.0; fee = 0.0; levels = 0; worst = 0.0
     for p, s in asks:
         if left <= 1e-9:

@@ -21,6 +21,7 @@ class Engine:
         self.exe = executor or PaperExecutor(cfg); self.gamma = gamma or Gamma(cfg.gamma); self.ref = ref or BinanceRef(cfg.binance_rest, cfg.sigma_days)
         self.ledger = ledger or Ledger(cfg.ledger_path); self.risk = Risk(cfg, self.ledger); self.hb = Heartbeat(cfg.heartbeat_path)
         self.markets = {}      # (coin, T) -> info
+        self.streamed = {}     # (coin, T) -> tokens on the market feed (dropped long after the end)
         self.winners = {}      # (coin, T) -> 'Up'/'Down'
         self.opens = {}        # (coin, T) -> Binance open of the slot starting at T (prefetched in a thread)
         self.winner_src = {}   # (coin, T) -> 'gamma' | 'book_proxy'
@@ -31,7 +32,7 @@ class Engine:
     async def prepare(self, coin, T):
         info = await asyncio.to_thread(self.gamma.market, coin, T)
         if info:
-            self.markets[(coin, T)] = info; self.pm.subscribe(info['tokens'].values())
+            self.markets[(coin, T)] = info; self.pm.subscribe(info['tokens'].values()); self.streamed[(coin, T)] = list(info['tokens'].values())
         for i in range(4):                                                   # keeps sigma warm, off the event loop
             try:
                 await asyncio.to_thread(self.ref.sigma, self.cfg.symbols[coin]); break
@@ -311,4 +312,6 @@ class Engine:
                 last_settle = int(now); asyncio.create_task(self.settle())
             if int(now) % 5 == 0:
                 self.hb.write(self.pm, self.bn, self.ledger, extra=dict(feeds_ok=self.pm.age_s() < self.cfg.feed_silent_max_s and self.bn.age_s() < self.cfg.feed_silent_max_s))
+            for k in [k for k in self.streamed if k[1] < T_next - 6 * self.cfg.tf]:
+                self.pm.unsubscribe(self.streamed.pop(k))   # ended long ago
             await asyncio.sleep(0.2)

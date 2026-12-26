@@ -126,7 +126,10 @@ def main():
     if os.path.exists(LED):
         done = set()
         for l in open(LED):
-            r = json.loads(l)
+            try:
+                r = json.loads(l)
+            except ValueError:               # half-written line after a crash
+                continue
             if r.get('ev') == 'ORDER':
                 pend[r['T']] = r
             elif r.get('ev') in ('SETTLE', 'VOID'):

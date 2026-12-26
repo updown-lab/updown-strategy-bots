@@ -1,4 +1,4 @@
-requests
-websocket-client
-websockets
+requests>=2.31,<3
+websocket-client>=1.7,<2
+websockets>=13,<17
 tzdata; platform_system == "Windows"

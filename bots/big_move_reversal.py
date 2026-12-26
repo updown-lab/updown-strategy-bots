@@ -86,7 +86,7 @@ def klines_iv(coin, interval, start_s, end_s):
                 if r.status_code == 200:
                     rows = r.json()
                     break
-                P.err('sigma_http', '%s %s %s' % (url, r.status_code, r.text[:120]))
+                P.err('sigma_http', '%s %s' % (url, r.status_code))
             except Exception as e:
                 P.err('sigma_exc', '%s %r' % (url, e))
         if rows is None:

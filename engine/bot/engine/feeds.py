@@ -29,6 +29,11 @@ class PolymarketMarketFeed:
                 self.books.setdefault(a, LocalBook(a))
             self._resub.set()
 
+    def unsubscribe(self, asset_ids: Iterable[str]):
+        """forget ended markets; the shorter list is used at the next reconnect"""
+        for a in asset_ids:
+            self.wanted.discard(a); self.books.pop(a, None)
+
     def age_s(self) -> float:
         return time.time() - self.last_msg_t if self.last_msg_t else float('inf')
 

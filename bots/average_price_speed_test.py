@@ -443,9 +443,12 @@ def main():
                     'pm_drops': b.drops if b else None, 'rtt_med': med(RTT), 'rtt_p90': med(RTT, 0.9),
                     'spot_drops': WS['drops'], 'fut_drops': FWS['drops'], 'open': len(openp), 'pend': len(pend)})
                 last_stat = now; loops = 0
-            with open(HB + '.tmp', 'w') as f:
-                f.write(str(sec))
-            os.replace(HB + '.tmp', HB)
+            try:
+                with open(HB + '.tmp', 'w') as f:
+                    f.write(str(sec))
+                os.replace(HB + '.tmp', HB)
+            except OSError:                      # another program has the file open (Windows)
+                pass
         # ---- decision (every 10 ms)
         if c is None or c['t'] != sec or c['T'] != T or FWS['mid'] is None:
             continue
