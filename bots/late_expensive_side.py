@@ -5,20 +5,21 @@ Two arms, each at most one trade per market:
 Every 10 s in the window the books of both tokens are read. The first time a side's mid is in [0.65, 0.90] is the only
 check of that window: if Bitcoin's move since the open is below 1 sigma (|price now - close at T-1| / (s10 * sqrt(j + 1)),
 s10 = standard deviation of 10 s changes in the hour before the open, Binance 1 s klines), the side is bought: 10 USD
-walked over its asks (<= 0.99), taker fee 0.07 p (1 - p) per share. Otherwise that window makes no trade.
+walked over its asks (<= 0.99), taker fee from fees.py. Otherwise that window makes no trade.
 Held to the official result. Needs truth_collector.py running. Usage: PAPER_SAFE=1 python late_expensive_side.py"""
 import os, sys, json, time, math
 import requests
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
-VERSION = 'late_expensive_side 1.0.0'
+VERSION = 'late_expensive_side 1.0.1'
 OUT = DATA_DIR + '/late_expensive_side'
 LED = OUT + '/ledger.jsonl'
 HB = DATA_DIR + '/.late_expensive_side_heartbeat'
 TRUTH = DATA_DIR + '/gamma_results.jsonl'
 BN = ('https://data-api.binance.vision', 'https://api.binance.com')
 ARMS = {'LATE': range(21, 27), 'EARLY': range(3, 9)}
-STAKE, FEE = 10.0, 0.07
+STAKE, FEE = 10.0, fees.rate('btc', '5m')
 S = requests.Session(); S.headers.update({'User-Agent': 'pm-paper-bots/1.0'})
 
 

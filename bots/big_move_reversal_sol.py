@@ -2,20 +2,21 @@
 """big_move_reversal_sol.py - PAPER forward test of the big_move_reversal rule on sol 5m. PAPER ONLY:
 no keys, no orders, public reads only. Same rule as big_move_reversal (T-120 decision, older bit = official result of the slot
 before the running one, provisional bit = Binance, |z| >= 1 with sigma of 30 days of Binance 5m candles before 00:00Z,
-UU -> Down, DD -> Up). Two variants on the same signal, 10 USD paper stake, fee 0.07 p (1 - p) per share:
+UU -> Down, DD -> Up). Two variants on the same signal, 10 USD paper stake, fee from fees.py:
   A = buy at the decision: walk the asks of the book read at the decision.
   B = wait for the first public print (BUY of either outcome) stamped >= D + 3 s, up to D + 60 s, then read the book
       and walk the asks; no print by D + 60 -> no trade (NOFILL_B). The print price is logged too.
 Settlement on the official winner (data/gamma_results.jsonl). Ledger data/big_move_reversal_sol/ledger.jsonl."""
 import random
 import os, sys, json, time, math, statistics, threading
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 _av = sys.argv[:]
 sys.argv = [sys.argv[0]]
 import two_candle_reversal as P                                    # walk / view / books / iso_ts / SESS (main() not run)
 sys.argv = _av
-VERSION = 'big_move_reversal_sol 1.0.0'
+VERSION = 'big_move_reversal_sol 1.0.1'
 COINS = tuple(x for x in os.environ.get('SOL_COINS', 'sol').split(',') if x)
 OUT = (DATA_DIR + '/big_move_reversal_sol')
 LED = OUT + '/ledger.jsonl'
@@ -107,7 +108,7 @@ def book_fill(tok):
     v = P.view((bk or {}).get(tok))
     if v is None or not v['_asks']:
         return None, v, t1
-    f = P.walk(v['_asks'], usd=STAKE)
+    f = P.walk(v['_asks'], usd=STAKE, fee_rate=fees.CRYPTO)
     vv = {k: v[k] for k in ('bb', 'ba', 'bb_sz', 'ba_sz', 'asks5', 'bids5', 'last')}
     return f, vv, t1
 

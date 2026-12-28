@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import two_candle_reversal as P
 sys.argv = _argv
 
-ZVERSION = 'big_move_reversal 1.1.0'     # big_move_reversal trades 5m only
+ZVERSION = 'big_move_reversal 1.1.1'     # big_move_reversal trades 5m only
 ZNAME = 'big_move_reversal'
 MODE = 'dry' if '--dry' in sys.argv else ('status' if '--status' in sys.argv else 'paper')
 TFS_Z = ('5m',)                  # frames decided by big_move_reversal (set in main() only; importers unaffected)

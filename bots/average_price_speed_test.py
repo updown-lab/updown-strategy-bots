@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """average_price_speed_test.py - PAPER only (no keys, no orders).
-The average_price_futures 1.0.0 rule (same model, arms m05 / m10 / m05last, 10 USD, fee 0.07 p (1-p)) in ONE event-driven
+The average_price_futures 1.0.0 rule (same model, arms m05 / m10 / m05last, 10 USD, fee: fees.py) in ONE event-driven
 process: Binance spot aggTrade + futures bookTicker websockets and the Polymarket market websocket (LOCAL book), model
 re-evaluated every 10 ms instead of once per second + POST /books. On a decision at t0 the local book is walked again at
 t0 + D for D in DELAYS and at t0 + DEST (half the measured CLOB round trip + the median Polymarket feed lag); each D is a
 separate paper fill held to the official result. Measures what a direct order from this machine would get.
 Usage: PAPER_SAFE=1 python3 average_price_speed_test.py"""
 import os, sys, json, time, math, threading, collections, statistics
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import requests, websocket
-VERSION = 'average_price_speed_test 1.0.0'
+VERSION = 'average_price_speed_test 1.0.1'
 OUT = (DATA_DIR + '/average_price_speed_test')
 LED = OUT + '/ledger.jsonl'
 HB = (DATA_DIR + '/.average_price_speed_test_heartbeat')
 TRUTH = (DATA_DIR + '/gamma_results.jsonl')
 ARMS = (('m05', 20, 295, 0.05), ('m10', 20, 295, 0.10), ('m05last', 240, 295, 0.05))
 DELAYS = (0.0, 0.15, 0.25, 0.35, 0.5, 0.75, 1.0)
-STAKE, FEE = 10.0, 0.07
+STAKE, FEE = 10.0, fees.rate('btc', '5m')
 PM_WS = 'wss://ws-subscriptions-clob.polymarket.com/ws/market'
 S = requests.Session(); S.headers.update({'User-Agent': 'pm-paper-bots/1.0'})
 R = requests.Session(); R.headers.update({'User-Agent': 'pm-paper-bots/1.0'})      # keep-alive session for the RTT probe

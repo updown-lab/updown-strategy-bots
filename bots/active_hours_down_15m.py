@@ -2,13 +2,14 @@
 """active_hours_down_15m.py - PAPER bot.
 15m btc eth sol xrp bnb. At T+2 s (up to T+45 s): letter 2 = official winner of the market starting T-1800, letter 1 =
 CLOB last-trade Up price of the market starting T-900 (just ended), 4 h class = activity class of the block containing T (data/market_class.json,
-see README). Pattern UD -> PAPER taker buy of Down on market T: 5 shares walked on the live ask book, fee 0.07 p(1-p).
+see README). Pattern UD -> PAPER taker buy of Down on market T: 5 shares walked on the live ask book, fee: fees.py.
 Arms: primary = btc & ACTIVE; replica = other coins & ACTIVE; control = any coin & CALM/MID. Settled on the official
 winner (gamma_results_mtf.jsonl). NO keys, NO orders: public HTTP reads only."""
 import os, sys, json, time, hashlib, requests
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
-VERSION = 'active_hours_down_15m 1.0.0'
+VERSION = 'active_hours_down_15m 1.0.1'
 if os.environ.get('PAPER_SAFE') != '1':
     sys.exit('PAPER_SAFE=1 required (paper only)')
 BASE = (DATA_DIR + '/active_hours_down_15m')
@@ -17,7 +18,7 @@ HB = (DATA_DIR + '/.active_hours_down_15m_heartbeat')
 GR = (DATA_DIR + '/gamma_results_mtf.jsonl')
 MS = (DATA_DIR + '/market_class.json')
 COINS = ('btc', 'eth', 'sol', 'xrp', 'bnb')
-L, BLOCK, SHARES, FEE = 900, 14400, 5.0, 0.07
+L, BLOCK, SHARES, FEE = 900, 14400, 5.0, fees.rate('btc', '15m')
 S = requests.Session()
 
 

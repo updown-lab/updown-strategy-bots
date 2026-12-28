@@ -1,6 +1,7 @@
 """Engine configuration. Paper only: the engine refuses to start unless PAPER_SAFE=1 is set, and no order-placing code exists in this tree."""
 import os
 from dataclasses import dataclass, field
+from .fees import rate
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -17,7 +18,7 @@ class Config:
     decision_offset: int = 120                     # decide at T - 120 s (pre-open), as big_move_reversal
     decision_window: int = 20                      # later than T - 120 + 20 -> SKIP late
     stake_usd: float = 10.0
-    fee_coef: float = 0.07                         # taker fee 0.07 * p * (1 - p) per share
+    fee_coef: float = None                         # None = the rate of each market from fees.py; a number replaces it
     max_px: float = 0.999
     z_thr: float = 1.0
     sigma_days: int = 30
@@ -35,3 +36,6 @@ class Config:
     gamma: str = 'https://gamma-api.polymarket.com'
     binance_rest: str = 'https://api.binance.com'
     strategies: tuple = ('big_move_reversal',)             # plug-in names from strategies/registry.py
+
+    def fee_rate(self, coin):
+        return rate(coin, self.tf) if self.fee_coef is None else self.fee_coef

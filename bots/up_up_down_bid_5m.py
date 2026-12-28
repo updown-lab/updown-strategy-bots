@@ -6,13 +6,14 @@ Pattern "UUD" -> PAPER post-only bid on Up at 0.50 for 10 USD (20 shares), resti
 If the Up best ask is <= 0.50 at the decision, a post-only bid would cross -> REJECTED (no trade).
 Fill, settled after the market: the public data-api taker prints of the market; filled iff an effective Up price < 0.50
 traded in [T-120, T-5) (trade-through; effective price = p for Up prints, 1 - p for Down prints). Maker fee 0.
-Reference (not traded): taker = first BUY Up print in [T-120, T-90) + fee 0.07 p (1-p) per share.
+Reference (not traded): taker = first BUY Up print in [T-120, T-90) + fee from fees.py.
 NO keys, NO orders, NO accounts: public HTTP reads only. Exits without PAPER_SAFE=1."""
 import os, sys, json, time, requests
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import dapi_v2
-VERSION = 'up_up_down_bid_5m 1.0.0'
+VERSION = 'up_up_down_bid_5m 1.0.1'
 if os.environ.get('PAPER_SAFE') != '1':
     sys.exit('PAPER_SAFE=1 required (paper only)')
 BASE = (DATA_DIR + '/up_up_down_bid_5m')
@@ -187,7 +188,7 @@ def main():
             filled = row['status'] == 'POSTED' and ev['filled']
             pnl = (row['shares'] * won - USD) if filled else 0.0
             tp = ev['taker_px']
-            tpnl = None if tp is None else round((USD / tp) * won - USD - 0.07 * tp * (1 - tp) * (USD / tp), 4)
+            tpnl = None if tp is None else round((USD / tp) * won - USD - fees.rate('btc', '5m') * tp * (1 - tp) * (USD / tp), 4)
             wr({'ev': 'SETTLE', 'T': T, 'status': row['status'], 'filled': filled, 'won': won, 'winner': W[T],
                 'pnl': round(pnl, 4), 'min_eff': ev['min_eff'], 'n_window': ev['n_window'],
                 'taker_ref_px': tp, 'taker_ref_pnl': tpnl, 'would_win_if_unfilled': None if filled else won})

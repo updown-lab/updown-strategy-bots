@@ -18,8 +18,10 @@ to be worse than your backtest, not equal to it.
 - **The price is a probability.** Paying 0.60 means the market gives your side a 60%
   chance. You only profit if you are right more often than the price says, by more
   than the fee.
-- **Fees.** The taker fee is about `0.07 * p * (1 - p)` per share, so about 1.75
-  cents at 0.50. Fees change, so check the current ones.
+- **Fees.** The taker fee is `rate * p * (1 - p)` per share. On 28 December 2026 the rate was 0.05
+  for BTC 5m and 15m (1.25 cents at 0.50) and 0.01 for other crypto markets (0.25 cents).
+  The results here used the earlier rate, 0.07. Fees change, so
+  [check the current ones](https://docs.polymarket.com/trading/fees).
 - **Settlement.** In this period the 5-minute markets settled on a Chainlink 60-second
   average, not on the Binance price you see. Other frames can use other sources. The rule has changed more than once, so read each
   market's description.

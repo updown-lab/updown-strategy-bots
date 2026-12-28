@@ -5,6 +5,7 @@ PLUS cost guards: decision at T - 120 s with the provisional Binance bit, 0.75 <
 then skip if the side token's spread > 2 c or the 10 USD walk vwap (fee excluded) > mid + 1 c.  big_move_reversal.py and
 two_candle_reversal.py are imported read-only (unchanged).  PAPER ONLY.  Usage: big_move_reversal_guarded.py [--dry MINUTES] | --status"""
 import os, sys, json, time, threading, collections
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 
@@ -14,7 +15,7 @@ import big_move_reversal as Z
 P = Z.P
 sys.argv = _argv
 
-VERSION = 'big_move_reversal_guarded 1.3.0'
+VERSION = 'big_move_reversal_guarded 1.3.1'
 NAME = 'big_move_reversal_guarded'
 MODE = Z.MODE
 BASE = P.BASE
@@ -49,13 +50,13 @@ def gate(zi):
     return True, None
 
 
-def guards(v):
+def guards(v, fee_rate=P.FEE):
     """cost guards on the side token view at the decision book -> (ok, reason, info)"""
     if v is None or v['ba'] is None or v['bb'] is None:
         return False, 'no_bid_or_ask', {'spread': None, 'mid': None, 'vwap10': None, 'vwap_minus_mid': None}
     spread = v['ba'] - v['bb']
     mid = (v['ba'] + v['bb']) / 2
-    w = P.walk(v['_asks'])
+    w = P.walk(v['_asks'], fee_rate=fee_rate)
     vwap = w['vwap']
     info = {'spread': round(spread, 6), 'mid': round(mid, 6), 'vwap10': vwap,
             'vwap_minus_mid': round(vwap - mid, 6) if vwap is not None else None, 'walk10': w,
@@ -121,7 +122,7 @@ def do_B(units, now):
             P.emit_decision(row, m, now2)
             continue
         vs = P.view(bk.get(m['up'] if side == 'Up' else m['dn'])) if bk else None
-        w10 = P.walk(vs['_asks']) if vs and vs['_asks'] else None
+        w10 = P.walk(vs['_asks'], fee_rate=fees.rate(coin, tf)) if vs and vs['_asks'] else None
         extra['walk10_side'] = w10
         extra['cap050'] = (w10['vwap'] <= CAP050 + 1e-9) if (w10 and w10['vwap'] is not None) else None
         ok, reason = gate(zi)
@@ -136,7 +137,7 @@ def do_B(units, now):
                 P.skip(coin, tf, T, D, now2, 'no_book', pats, srcp, sl, extra)
             continue
         v = vs
-        gok, greason, ginfo = guards(v)
+        gok, greason, ginfo = guards(v, fees.rate(coin, tf))
         extra['guards'] = dict(ginfo, ok=gok, reason=greason)
         if not gok:
             row = P.decision_row(coin, tf, T, m, D, now2, t_req, t_resp, pats, srcp, sl, side, bk, 'NOTRADE', greason, extra)

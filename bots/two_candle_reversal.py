@@ -7,17 +7,18 @@
   before_open   (B): at T-120 s, k=2 pattern with the provisional Binance result of the running candle; buy the favoured
                  side of the NEXT market on its real pre-open book; at T log whether the final pattern changed.
 Pattern logic: slot-exact last results, oldest first; UU -> Down, DD -> Up.
-Fill: 10 USD notional walked over the real asks (<= 0.999), fee 0.07 p (1-p) per share.  Settlement: official winner.
+Fill: 10 USD notional walked over the real asks (<= 0.999), fee from fees.py.  Settlement: official winner.
 PAPER ONLY: public gamma / CLOB REST / Binance REST + local truth files.  No keys, no orders.
 Usage: two_candle_reversal.py at_open|before_open [--dry MINUTES] | --status"""
 import os, re, sys, json, time, math, hashlib, threading, collections
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import datetime as dt
 from zoneinfo import ZoneInfo
 import requests
 
-VERSION = 'two_candle_reversal 1.0.0'
+VERSION = 'two_candle_reversal 1.0.1'
 VARIANTS = {'at_open': 'of', 'before_open': 'po'}
 VARIANT = next((a for a in sys.argv[1:] if a in VARIANTS), None)
 MODE = 'dry' if '--dry' in sys.argv else ('status' if '--status' in sys.argv else
@@ -47,7 +48,7 @@ UTC = dt.timezone.utc
 # ---------------------------------------------------------------- fixed parameters
 STAKE = 10.0             # USD notional per trade
 MAX_PX = 0.999           # asks above this are not walked
-FEE = 0.07               # taker fee per share = 0.07 p (1-p)
+FEE = fees.BTC_SHORT     # default taker fee rate; do_fill uses the rate of the market
 K_TRADE = 2              # last two results equal -> buy the opposite side
 K_LOG = 6                # patterns k = 1..6 are logged
 DEC_TIMEOUT = 60.0       # A: s after T to get the final pattern
@@ -179,8 +180,8 @@ def err(kind, msg, **kw):
 
 
 # ---------------------------------------------------------------- fills (taker walk)
-def walk(asks, usd=STAKE, max_px=MAX_PX):
-    """walk ascending ask levels [(p, s)] for `usd` of notional (price x shares); fee 0.07 p (1-p) per share on top"""
+def walk(asks, usd=STAKE, max_px=MAX_PX, fee_rate=FEE):
+    """walk ascending ask levels [(p, s)] for `usd` of notional (price x shares); fee fee_rate p (1-p) per share on top"""
     rem, sh, notional, fee, lv, worst = usd, 0.0, 0.0, 0.0, 0, None
     for p, s in sorted(asks):
         if rem <= 1e-9:
@@ -190,7 +191,7 @@ def walk(asks, usd=STAKE, max_px=MAX_PX):
         take = min(s, rem / p)
         sh += take
         notional += take * p
-        fee += FEE * p * (1 - p) * take
+        fee += fee_rate * p * (1 - p) * take
         rem -= take * p
         lv += 1
         worst = p
@@ -638,7 +639,7 @@ def decision_row(coin, tf, T, m, sched, now, t_req, t_resp, pats, srcp, sl, side
            'lat_from_T': round(t_resp - T, 3) if t_resp else None,
            'lat_from_sched': round(t_resp - sched, 3) if t_resp else None,
            'pat2': pats.get('2'), 'pats': pats, 'srcs': srcp, 'slots': sl, 'side': side, 'action': action,
-           'reason': reason, 'stake_usd': STAKE, 'fee_coef': FEE, 'max_px': MAX_PX, 't': round(now, 3)}
+           'reason': reason, 'stake_usd': STAKE, 'fee_coef': fees.rate(coin, tf), 'max_px': MAX_PX, 't': round(now, 3)}
     if m is not None and bk is not None:
         vu, vd = book_block(m, bk)
         row['book_up'] = strip(vu); row['book_dn'] = strip(vd)
@@ -658,7 +659,7 @@ def do_fill(row, m, bk, side):
     v = view(bk.get(m['up'] if side == 'Up' else m['dn']))
     if v is None or not v['_asks']:
         return 'SKIP', 'no_book', None
-    f = walk(v['_asks'])
+    f = walk(v['_asks'], fee_rate=fees.rate_of_slug(m.get('slug')))
     if f['shares'] <= 0:
         return 'NOTRADE', 'no_ask_le_max', f
     mins = v['min_size'] or m.get('min_size') or 5.0
@@ -865,7 +866,7 @@ def afters(now):
         del AFTER[k]
         v = view(bk.get(tok)) if bk else None
         wr({'ev': 'AFTER', 'ikey': k, 'coin': c, 'tf': tf, 'T': T, 'side': side, 't_resp': round(t_resp, 3),
-            'lat_from_T': round(t_resp - T, 3), 'book': strip(v), 'walk': walk(v['_asks']) if v else None})
+            'lat_from_T': round(t_resp - T, 3), 'book': strip(v), 'walk': walk(v['_asks'], fee_rate=fees.rate(c, tf)) if v else None})
 
 
 # ---------------------------------------------------------------- settlement

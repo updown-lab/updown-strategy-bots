@@ -11,21 +11,22 @@ changes over the last 900 s); books of both tokens by one POST /books. Arms (one
   m05 : P(side) - ask - fee(ask) > 0.05, any time T+20 .. T+295
   m10 : same with 0.10
   m05last : 0.05, only T+240 .. T+295
-A trade walks the side's asks for 10 USD, using only levels p with P(side) - p - fee(p) > margin; taker fee 0.07 p (1-p).
+A trade walks the side's asks for 10 USD, using only levels p with P(side) - p - fee(p) > margin; taker fee: fees.py.
 After a trade the best ask of that token is logged again at +2, +5, +10 s (how fast the market moved).
 Held to the official result (data/gamma_results.jsonl). Ledger data/average_price_futures/ledger.jsonl,
 heartbeat data/.average_price_futures_heartbeat.  Usage: PAPER_SAFE=1 python3 average_price_futures.py"""
 import os, sys, json, time, math, threading, collections
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import requests, websocket
-VERSION = 'average_price_futures 1.0.0'
+VERSION = 'average_price_futures 1.0.1'
 OUT = (DATA_DIR + '/average_price_futures')
 LED = OUT + '/ledger.jsonl'
 HB = (DATA_DIR + '/.average_price_futures_heartbeat')
 TRUTH = (DATA_DIR + '/gamma_results.jsonl')
 ARMS = (('m05', 20, 295, 0.05), ('m10', 20, 295, 0.10), ('m05last', 240, 295, 0.05))
-STAKE, FEE = 10.0, 0.07
+STAKE, FEE = 10.0, fees.rate('btc', '5m')
 S = requests.Session(); S.headers.update({'User-Agent': 'pm-paper-bots/1.0'})
 LAST = {}                      # second -> last Binance trade price in that second
 WS = {'last_msg': 0.0, 'last_trade_ms': 0, 'drops': 0}

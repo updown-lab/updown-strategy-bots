@@ -16,7 +16,7 @@ Each second t in the decision window (5m: E-30 .. E-1, 15m: E-90 .. E-1; maker: 
         sigma1 = 1.3 x sd of Binance 1 s close changes over the last 900 s (average_price_spot calibration), in Chainlink units;
   z   = (est - PTB) / sd.  Favourite = Up if z > 0 else Down.
 TAKER arm (one per market): |z| >= 3, Up ask + Down ask >= 1.00 (else stale, skip this second), favourite best ask
-  <= 0.99 -> paper buy 10 USD walking the asks up to 0.99 (fee 0.07 p (1-p) per share); depth at <= 0.99 and VWAP for
+  <= 0.99 -> paper buy 10 USD walking the asks up to 0.99 (fee from fees.py); depth at <= 0.99 and VWAP for
   10 / 50 / 200 USD recorded.
 MAKER arm (one per market): first second in E-60 .. E-1 with |z| >= 3, book not stale and favourite best ask > 0.99
   -> paper bid 0.99 for 10 USD (queue ahead recorded). Filled iff a trade of that token prints at <= 0.99 after the
@@ -24,12 +24,13 @@ MAKER arm (one per market): first second in E-60 .. E-1 with |z| >= 3, book not 
 Held to the official result (data/gamma_results.jsonl 5m, data/gamma_results_mtf.jsonl tf 15m).
 Usage: PAPER_SAFE=1 python3 near_certain_late_buy.py      (self-test: NEAR_CERTAIN_OUT=<dir> NEAR_CERTAIN_RUN_S=<seconds>)"""
 import os, sys, json, time, math, threading, collections, hashlib
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import dapi_v2
 import requests, websocket
 
-VERSION = 'near_certain_late_buy 1.2.0'
+VERSION = 'near_certain_late_buy 1.2.1'
 OUT = os.environ.get('NEAR_CERTAIN_OUT', (DATA_DIR + '/near_certain_late_buy'))
 RUN_S = int(os.environ.get('NEAR_CERTAIN_RUN_S', '0'))          # self-test: stop after this many seconds (0 = forever)
 LED = OUT + '/ledger.jsonl'
@@ -39,7 +40,7 @@ TRUTH5, TRUTH15 = (DATA_DIR + '/gamma_results.jsonl'), (DATA_DIR + '/gamma_resul
 COINS = ('btc', 'eth', 'sol', 'xrp')
 FRAMES = {'5m': (300, 30), '15m': (900, 90)}           # frame -> (length s, taker window s)
 MAKER_W = 60
-ZMIN, PMAX, STAKE, FEE, SIGK = 3.0, 0.99, 10.0, 0.07, 1.3
+ZMIN, PMAX, STAKE, SIGK = 3.0, 0.99, 10.0, 1.3
 # taker arms: (arm, key prefix, |z| threshold). 'taker' = the main rule; the two shadow arms are report-only
 # (added after the self-test showed the favourite's asks <= 0.99 are usually gone before |z| reaches 3).
 TAKERS = (('taker', 'T', 3.0), ('taker_z25', 'T25', 2.5), ('taker_z20', 'T20', 2.0))
@@ -53,7 +54,7 @@ TW = {c: {} for c in COINS}          # official 60 s average: second -> value
 BN = {c: {} for c in COINS}          # Binance 1 s close: second -> value
 RT = {'last_cl': 0.0, 'last_tw': 0.0, 'drops': 0}
 MC = {}                              # maker key -> MAKER_CHECK row
-fee = lambda p: FEE * p * (1 - p)
+fee = lambda p, rate: rate * p * (1 - p)
 
 
 def wr(row):
@@ -233,13 +234,13 @@ def books(tokens):
     return out
 
 
-def walk(asks, usd_target):
+def walk(asks, usd_target, rate):
     usd = sh = fe = 0.0
     for p, size in asks:
         if p > PMAX + 1e-9:
             break
         take = min(size, (usd_target - usd) / p)
-        sh += take; usd += take * p; fe += fee(p) * take
+        sh += take; usd += take * p; fe += fee(p, rate) * take
         if usd >= usd_target - 1e-9:
             break
     return usd, sh, fe
@@ -383,10 +384,10 @@ def main():
                     if az < zt or key in done or rel > st['W']:
                         continue
                     if fask is not None and fask <= PMAX + 1e-9:
-                        usd, sh, fe = walk(fa, STAKE)
+                        usd, sh, fe = walk(fa, STAKE, fees.rate(c, f))
                         dep = {}
                         for D in DEPTHS:
-                            u, s_, f_ = walk(fa, D); dep['usd_%d' % D] = round(u, 4); dep['vwap_%d' % D] = round(u / s_, 5) if s_ else None
+                            u, s_, f_ = walk(fa, D, fees.rate(c, f)); dep['usd_%d' % D] = round(u, 4); dep['vwap_%d' % D] = round(u / s_, 5) if s_ else None
                         dep['depth_usd_le99'] = round(sum(p * s for p, s in fa if p <= PMAX + 1e-9), 2)
                         row = dict(base, ev='TAKER', key=key, arm=arm, token=st['tok'][fav], best_ask=fask, usd=round(usd, 6),
                                    shares=round(sh, 6), fee=round(fe, 6), vwap=round(usd / sh, 5), partial=usd < STAKE - 1e-6, **dep)

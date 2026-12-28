@@ -4,21 +4,22 @@ besides its own matches, also buy when, at T-30 s,
   'at30'  : the market ask of the table side is within 0.02 of the table price (but did not match at T-120 / T-60), or
   'above' : the ask is more than 0.02 ABOVE the table price (the market confirms the pattern), ask <= 0.90 (now switched off).
 It tails pattern_price_table's ledger (read-only): every pattern_price_table_k3 NOMATCH(ask_off_cap) row in those two groups becomes a virtual buy of
-10 USD at the recorded T-30 ask (taker fee 0.07 p (1 - p) per share); every pattern_price_table_k3 FILL is copied as group 'match'
+10 USD at the recorded T-30 ask (taker fee from fees.py); every pattern_price_table_k3 FILL is copied as group 'match'
 at its own walked price. Settlement on the official winner (data/gamma_results.jsonl).
 Ledger data/pattern_price_table_wide/ledger.jsonl; heartbeat data/.pattern_price_table_wide_heartbeat. Starts at the current end of
 pattern_price_table's ledger (no replay); restart restores open virtual buys from its own ledger.
 Usage: PAPER_SAFE=1 python3 pattern_price_table_wide.py"""
 import os, sys, json, time
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
-VERSION = 'pattern_price_table_wide 1.1.0'
+VERSION = 'pattern_price_table_wide 1.1.1'
 SRC = (DATA_DIR + '/two_candle_reversal/pattern_price_table/ledger.jsonl')
 TRUTH = (DATA_DIR + '/gamma_results.jsonl')
 OUT = (DATA_DIR + '/pattern_price_table_wide')
 LED = OUT + '/ledger.jsonl'
 HB = (DATA_DIR + '/.pattern_price_table_wide_heartbeat')
-STAKE, FEE, MAXP, TOL = 10.0, 0.07, 0.90, 0.02
+STAKE, FEE, MAXP, TOL = 10.0, fees.rate('btc', '5m'), 0.90, 0.02
 
 
 def wr(row):

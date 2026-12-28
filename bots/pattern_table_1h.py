@@ -16,7 +16,7 @@ import two_candle_reversal as P
 sys.argv = _argv
 import pattern_table_1h_core as V
 
-VERSION = 'pattern_table_1h 1.0.0'
+VERSION = 'pattern_table_1h 1.0.1'
 MODE = 'dry' if '--dry' in sys.argv else ('status' if '--status' in sys.argv else ('probe' if '--probe' in sys.argv else 'live'))
 BASE = DATA_DIR + '/pattern_table_1h'
 TAB_F = CODE_DIR + '/pattern_table_1h.json'

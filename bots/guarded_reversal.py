@@ -3,7 +3,7 @@
 """guarded_reversal.py - PAPER bots. The two-candle reversal at the open, with guards on the cost of the entry.
 Rule: the last two markets of a frame ended Up-Up -> buy Down, Down-Down -> buy Up. The decision uses the first book read
 that starts 3 s or more after the open. Guards: skip if the spread of that side is above 2 cents, or if the average price
-of a 10 USD walk is more than 1 cent above the mid. Then 10 USD are bought at the asks, fee 0.07 p (1 - p) per share.
+of a 10 USD walk is more than 1 cent above the mid. Then 10 USD are bought at the asks, fee from fees.py.
   low_price     : btc and eth, 5m 15m 4h, only if the average price is below 0.40
   with_market   : btc, 5m 15m 1h 4h, only if the mid of that side is 0.60 or more
   with_market_4h: btc and eth, 4h, same 0.60 condition
@@ -12,6 +12,7 @@ Until 11 October low_price had no price limit and also traded 1h, and with_marke
 Needs truth_collector.py running. Usage: PAPER_SAFE=1 python guarded_reversal.py low_price|with_market|with_market_4h
 [--dry MINUTES] | --status"""
 import os, sys, json, time, threading, collections
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 
@@ -22,7 +23,7 @@ sys.argv = [sys.argv[0]]
 import two_candle_reversal as P
 sys.argv = _argv
 
-VERSION = 'guarded_reversal 1.1.0'
+VERSION = 'guarded_reversal 1.1.1'
 MODE = 'dry' if '--dry' in sys.argv else ('status' if '--status' in sys.argv else 'live')
 BASE = DATA_DIR + '/guarded_reversal'
 G_MKT_COINS = ('btc',)      # with_market decides btc only
@@ -69,13 +70,13 @@ P.ikey_of = ikey_of
 
 
 # ---------------------------------------------------------------- guard rule
-def guards(var, v):
+def guards(var, v, fee_rate=P.FEE):
     """v = view of the pattern-side token at the decision book -> (ok, reason, info)"""
     if v is None or v['ba'] is None or v['bb'] is None:
         return False, 'no_bid_or_ask', {'spread': None, 'mid': None}
     spread = v['ba'] - v['bb']
     mid = (v['ba'] + v['bb']) / 2
-    w = P.walk(v['_asks'])
+    w = P.walk(v['_asks'], fee_rate=fee_rate)
     vwap = w['vwap']
     info = {'spread': round(spread, 6), 'mid': round(mid, 6), 'vwap10': vwap,
             'vwap_minus_mid': round(vwap - mid, 6) if vwap is not None else None, 'walk10': w}
@@ -144,7 +145,7 @@ def decide(units_, now, bk, t_req, t_resp):
                 P.skip(coin, tf, T, T, now, 'no_book', pats, srcp, sl, extra)
             continue
         v = P.view(bk.get(m['up'] if side == 'Up' else m['dn']))
-        ok, reason, info = guards(VAR, v)
+        ok, reason, info = guards(VAR, v, fees.rate(coin, tf))
         extra['guards'] = dict(info, ok=ok, reason=reason, spread_max=SPREAD_MAX, walk_over_mid=WALK_OVER_MID,
                                mkt_mid_min=MKT_MID_MIN if VAR != 'low_price' else None,
                                vwap_max=G_OPEN_VWAP_MAX if VAR == 'low_price' else None)

@@ -115,7 +115,9 @@ More bots and experiments from the same project will be added after each one is 
 
 ## What the paper results do not show
 - A paper fill assumes the shown size was still there. Real orders can be rejected when the price has moved.
-- Taker fee is modelled as `0.07 * p * (1 - p)` per share. Check the current fee before you rely on it.
+- All results here used the old taker fee, `0.07 * p * (1 - p)` per share. The bots now use the rates of 28 December 2026: 0.05 for BTC
+  5m and 15m, 0.01 for every other crypto market. A new run is therefore not directly comparable with the old results. If the fee changes
+  again, edit `bots/fees.py` (and `engine/bot/engine/fees.py`).
 - Trade prints arrive late. Using them at their own timestamp gives look-ahead.
 
 Check that using Polymarket is legal where you live.

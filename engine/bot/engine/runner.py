@@ -126,7 +126,7 @@ class Engine:
                 self.ledger.write(dict(row, action='SKIP', reason=risk, side=d.side)); self.hb.bump('skip_' + risk); continue
             book = self.pm.books[info['tokens'][d.side]]
             t_fill0 = time.time()
-            fill, meta = self.exe.buy(book, d.stake_usd or self.cfg.stake_usd, info.get('min_size', 5.0), t_fill0)
+            fill, meta = self.exe.buy(book, d.stake_usd or self.cfg.stake_usd, info.get('min_size', 5.0), t_fill0, coin)
             if fill is None:
                 self.ledger.write(dict(row, action='SKIP', reason=meta['reason'], side=d.side, book_age_s=meta.get('book_age_s'))); self.hb.bump('skip_' + meta['reason']); continue
             self.ledger.write(dict(row, action='TRADE', side=d.side, token=info['tokens'][d.side], vwap=fill.vwap, shares=fill.shares, notional=fill.notional, fee=fill.fee, partial=fill.partial,
@@ -210,12 +210,12 @@ class Engine:
     # frozen thresholds from development-sample terciles at level 0.40 (top tercile of each mark)
     REV_CUTS = dict(r_side=-0.808, mom10=-0.95, flow10=0.227, zreq_max=0.145)
 
-    async def rev_snap(self, ikey, tok, delay, t_trig):
+    async def rev_snap(self, coin, ikey, tok, delay, t_trig):
         await asyncio.sleep(max(0.0, t_trig + delay - time.time()))
         b = self.pm.books.get(tok); now = time.time()
         if b is None:
             self.ledger.write(dict(ev='REV_SNAP', ikey=ikey, delay=delay, ok=False)); return
-        fill = walk_asks(b.asks_sorted(), self.cfg.stake_usd, self.cfg.fee_coef, self.cfg.max_px)
+        fill = walk_asks(b.asks_sorted(), self.cfg.stake_usd, self.cfg.fee_rate(coin), self.cfg.max_px)
         self.ledger.write(dict(ev='REV_SNAP', ikey=ikey, delay=delay, at=now - t_trig, ok=True, ba=b.best_ask(), bb=b.best_bid(), ask_sz=b.asks.get(b.best_ask()) if b.best_ask() else None,
                                book_age=b.age_s(now), vwap=fill.vwap if fill else None, shares=fill.shares if fill else None, fee=fill.fee if fill else None, notional=fill.notional if fill else None))
 
@@ -278,7 +278,7 @@ class Engine:
                                            **marks, hits=hits, signal=int(hits >= 3), book_age=b.age_s(now)))
                     keys.append((ikey, side))
                     for d in self.REV_DELAYS:
-                        asyncio.create_task(self.rev_snap(ikey, toks[side], d, now))
+                        asyncio.create_task(self.rev_snap(coin, ikey, toks[side], d, now))
             await asyncio.sleep(0.1)
         if keys:
             asyncio.create_task(self.rev_settle(coin, S, keys))

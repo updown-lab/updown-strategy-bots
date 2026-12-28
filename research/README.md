@@ -27,9 +27,10 @@ Money figures are in USD. All of them are paper (simulated).
 - **Rule first, data second.** The rule, the data window and the pass bar were
   written down before the results were read. An earlier time slice of the same data
   does not count as a holdout.
-- **Fees are always charged.** Polymarket's taker fee is about `0.07 * p * (1 - p)` per
+- **Fees are always charged.** These studies used the taker fee of that time, `0.07 * p * (1 - p)` per
   share at price `p`. That is about 1.75 cents a share at 0.50, so a 50/50 coin flip
-  bought at 0.50 loses money.
+  bought at 0.50 loses money. By December 2026 the rate had fallen to 0.05 for BTC 5m and 15m and 0.01 for other
+  crypto markets. The results have not been recalculated.
 - **Days are the sample, not trades.** Trades on the same day move together, so the
   statistics are grouped by day. A day t-statistic below 2 means "not shown".
 - **Fill grades.** Paper results depend on how a fill is assumed:

@@ -2,11 +2,13 @@
 """pattern_table_1h_core.py - rule engine of pattern_table_1h (no network, no files except the frozen tables).
 The tables hold the share of Up results after each pattern of the last 1 to 6 hourly results, learned on data before June
 2026 and shrunk towards 0.5. CHOSEN_b4 / CHOSEN_b5 pick, for each pattern of 4 or 5 results, the pattern length that
-predicted best; BASE_b5 always uses 5. Cost of a side = 5 USD walked over its asks, with fee 0.07 p (1 - p) per share.
+predicted best; BASE_b5 always uses 5. Cost of a side = 5 USD walked over its asks, with the fee from fees.py.
 edge_up = p - cost_up, edge_down = (1 - p) - cost_down; the larger edge is traded if it is above the margin."""
 import json
 
-FEE = 0.07
+import fees
+
+FEE = fees.CRYPTO
 STAKE = 5.0
 CELLS = [('C1', 'CHOSEN_b4', 0.00, 'ALL'), ('C2', 'CHOSEN_b5', 0.02, 'eth'),
          ('C3', 'CHOSEN_b5', 0.02, 'ALL'), ('C4', 'CHOSEN_b5', 0.04, 'eth'),

@@ -2,10 +2,11 @@
 """late_favourite.py - PAPER forward test of the late-favourite rule (btc 15m, ask 0.90-0.97). No keys, no orders.
 Arms MAIN / CTRL_LOW / ETH15 / BTC5, window E-120..E-30, decision book + fresh book walk to ask + 0.01, 5 USD."""
 import os, json, time, requests
+import fees
 from paths import DATA_DIR
 if os.environ.get('PAPER_SAFE') != '1':
     raise SystemExit('PAPER_SAFE=1 required')
-VERSION = 'late_favourite 1.0.0'
+VERSION = 'late_favourite 1.0.1'
 D = os.environ.get('LATE_FAVOURITE_DIR', (DATA_DIR + '/late_favourite')); LED = D + '/ledger.jsonl'; HB = os.environ.get('LATE_FAVOURITE_HB', (DATA_DIR + '/.late_favourite_heartbeat'))
 ARMS = {'MAIN': ('btc', '15m', 0.90, 0.97), 'CTRL_LOW': ('btc', '15m', 0.80, 0.89),
         'ETH15': ('eth', '15m', 0.90, 0.97), 'BTC5': ('btc', '5m', 0.90, 0.97)}
@@ -132,7 +133,7 @@ def main():
                     continue
                 if not m.get('closed') or max(op) < 0.99:
                     continue
-                win = outs[op.index(max(op))]; p = r['vwap']; fee = 0.07 * p * (1 - p) * r['shares']
+                win = outs[op.index(max(op))]; p = r['vwap']; fee = fees.rate(r['c'], r['f']) * p * (1 - p) * r['shares']
                 pnl = (r['shares'] if win == r['side'] else 0) - r['usd'] - fee
                 wr({'ev': 'SETTLE', 'arm': r['arm'], 'c': r['c'], 'f': r['f'], 'T': r['T'], 'side': r['side'], 'winner': win,
                     'won': int(win == r['side']), 'vwap': p, 'shares': r['shares'], 'fee': round(fee, 5), 'pnl': round(pnl, 5)})

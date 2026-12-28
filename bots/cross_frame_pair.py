@@ -3,21 +3,22 @@
 prices. A pair of opposite sides pays 1 only if the close lands outside the two start prices.
 At 120 / 180 / 240 s after the 5m open: diff = mid(15m Up) - mid(5m Up). diff >= 0.05 -> pair (15m Down, 5m Up);
 diff <= -0.05 -> pair (15m Up, 5m Down); otherwise no trade.
-Leg 1: taker, 10 shares of the 5m token walked on the local book 0.5 s after the decision, fee 0.07 p (1 - p) per share.
+Leg 1: taker, 10 shares of the 5m token walked on the local book 0.5 s after the decision, fee from fees.py.
 Leg 2: virtual post-only bid, 10 shares of the 15m token at its mid rounded down to the cent, cancelled 5 s before the
 end, filled by the strict model of market_book.py, no fee. If it is not filled, leg 1 is held alone.
 Settles by itself, no collector needed. Usage: PAPER_SAFE=1 python cross_frame_pair.py"""
 import os, sys, json, time, math, hashlib, requests
 if os.environ.get('PAPER_SAFE') != '1':
     raise SystemExit('PAPER_SAFE=1 required')
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 import market_book
-VERSION = 'cross_frame_pair 1.0.0'
+VERSION = 'cross_frame_pair 1.0.1'
 D = DATA_DIR + '/cross_frame_pair'; LED = D + '/ledger.jsonl'; HB = DATA_DIR + '/.cross_frame_pair_heartbeat'
 KS, THR, N, LAT, CANCEL_AT = (120, 180, 240), 0.05, 10, 0.5, -5
 S = requests.Session(); S.headers.update({'User-Agent': 'pm-paper-bots/1.0'})
-fee = lambda p: 0.07 * p * (1 - p)
+fee = lambda p: fees.rate('btc', '5m') * p * (1 - p)
 
 
 def wr(d):

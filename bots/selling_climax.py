@@ -2,19 +2,20 @@
 """selling_climax.py - PAPER bot. Buys Up after a heavy, wide falling candle ("selling climax").
 Signal: the btc 5m candle that just closed (Binance BTCUSDT spot) has a volume and a high-low range above fixed cuts and
 closed down. Then Up is bought in the next two Polymarket btc 5m markets, 10 USD each, by walking the asks read 10 s after
-each market opens. Taker fee 0.07 p (1 - p) per share. Every signal starts its own two buys. Held to the official result.
+each market opens. Taker fee from fees.py. Every signal starts its own two buys. Held to the official result.
   strict (default): volume >= 158.2652 BTC and range >= 109.47 USD (top 5 % and top third of September 2026)
   loose:            volume >= 85.3513 BTC and range >= 82.0 USD (top 15 % and top half)
 The cuts are fixed numbers from one month. In a calmer or busier market they will fire less or more often.
 Needs truth_collector.py running (it settles the trades). Usage: PAPER_SAFE=1 python selling_climax.py [loose]"""
 import os, sys, json, time
 import requests
+import fees
 from paths import DATA_DIR
 import oslock as fcntl
 NAME = 'selling_climax_loose' if 'loose' in sys.argv[1:] else 'selling_climax'
-VERSION = NAME + ' 1.0.0'
+VERSION = NAME + ' 1.0.1'
 VOL_CUT, RNG_CUT = (85.3513, 82.0) if NAME.endswith('loose') else (158.2652, 109.47)
-STAKE, FEE = 10.0, 0.07
+STAKE, FEE = 10.0, fees.rate('btc', '5m')
 OUT = DATA_DIR + '/' + NAME
 LED = OUT + '/ledger.jsonl'
 HB = DATA_DIR + '/.%s_heartbeat' % NAME

@@ -12,7 +12,7 @@ T-30, T+0 in order, the pattern of that k (same provisional j = 1 bit) selects a
 best ask of that side <= caps[moment] -> paper BUY 10 USD at the walked ask (DIR_FILL, one per (k, market), later
 moments not checked); else DIR_SKIP (ask_over_cap / no_pattern / no_caps_row / no_book / no_ask) and the next moment.  At T-30 per k: both sides matched -> SKIP both_sides; one side -> paper limit BUY 10 USD at
 limit = cap["0"], filled when the 10 USD walk over the real asks (<= 0.999, two_candle_reversal.walk) has vwap <= limit (fee
-0.07 p (1-p) per share), else re-checked at T-15 and T+0, unfilled at T+0 -> CANCEL.  One trade per (k, market).
+from fees.py), else re-checked at T-15 and T+0, unfilled at T+0 -> CANCEL.  One trade per (k, market).
 Settlement: official winner (gamma_results.jsonl ts == T; gamma API fallback after 6 h; VOID after 48 h).
 two_candle_reversal.py is imported read-only (market ids, books, walk, truth tail).  PAPER ONLY: public REST + local truth files,
 no keys, no orders, no accounts; exits unless PAPER_SAFE=1.  Usage: pattern_price_table.py [--dry MINUTES] | --status"""
@@ -25,7 +25,7 @@ sys.argv = [sys.argv[0]]                      # two_candle_reversal must not see
 import two_candle_reversal as P
 sys.argv = _argv
 
-VERSION = 'pattern_price_table 1.3.0'
+VERSION = 'pattern_price_table 1.3.1'
 NAME = 'pattern_price_table'
 MODE = 'dry' if '--dry' in sys.argv else ('status' if '--status' in sys.argv else 'paper')
 BASE = P.BASE
@@ -149,7 +149,7 @@ def match_of(asks, caps, tol=TOL):
 
 
 def fill_of(asks_levels, limit):
-    """10 USD walk (two_candle_reversal.walk: asks <= 0.999, fee 0.07 p (1-p) per share) -> (fillable, walk)"""
+    """10 USD walk (two_candle_reversal.walk: asks <= 0.999, fee from fees.py) -> (fillable, walk)"""
     if not asks_levels:
         return False, None
     w = P.walk(asks_levels, usd=STAKE)

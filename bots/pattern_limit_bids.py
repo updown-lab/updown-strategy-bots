@@ -16,11 +16,12 @@ Usage: PAPER_SAFE=1 python pattern_limit_bids.py      |  python pattern_limit_bi
 """
 import gzip, shutil
 import os, sys, json, time, heapq, threading, logging, socket, queue, subprocess, collections, csv, glob, re, struct
+import fees
 from paths import DATA_DIR, CODE_DIR
 import datetime as dt
 from zoneinfo import ZoneInfo
 
-VERSION = '1.3.3'
+VERSION = '1.3.4'
 NICE = ['nice', '-n', '19'] if os.name == 'posix' else []
 BASE = os.environ.get('PATTERN_BIDS_BASE', DATA_DIR + '/pattern_limit_bids')
 DATA = os.path.join(BASE, 'data')
@@ -58,7 +59,7 @@ A_KS = (1, 2, 3, 4)
 B_COINS = ('btc', 'eth', 'sol', 'xrp', 'bnb')
 B_LK = 450
 B_W = {'5m': 2, '15m': 7, '1h': 30, '4h': 120}
-TAKER_COEF = 0.07        # taker fee per share = 0.07 p (1-p); no taker order exists in A or B
+TAKER_COEF = fees.BTC_SHORT   # taker fee rate; no taker order exists in A or B
 COINS = tuple(sorted(set(A_COINS) | set(B_COINS)))
 EXCH_REJECTS = ('post_only_cross', 'tick', 'min_size')   # the rest ('sim_*') are simulator limits
 
