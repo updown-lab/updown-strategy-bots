@@ -22,6 +22,7 @@ it may save you some time.
 | `eth_unseen_test.csv` | the 914 signals of the ETH test |
 | `EARLIER_STUDIES.md` | eleven older studies on Binance and Polymarket, summarised |
 | `GUIDE.md` | basics, weaknesses, challenges and what a trader needs |
+| `MISTAKES.md` | twelve mistakes that make a losing bot look profitable, with the numbers from this project |
 
 Money figures are in USD. All of them are paper (simulated).
 

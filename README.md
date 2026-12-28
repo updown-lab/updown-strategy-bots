@@ -13,7 +13,8 @@ in the wider project behind this code. The total was a loss, and in the final re
 is for learning and for testing ideas honestly. It is not financial advice.
 
 The full research behind it - about 100 tests, what failed and why - is in [`research/`](research/README.md),
-with a trader's guide in [`research/GUIDE.md`](research/GUIDE.md).
+with a trader's guide in [`research/GUIDE.md`](research/GUIDE.md) and a list of
+[mistakes that make a losing bot look profitable](research/MISTAKES.md).
 
 - Paper only. There is no order code, no trading wallet and no API key anywhere in this repository.
 - Every bot refuses to start unless `PAPER_SAFE=1` is set.
@@ -90,17 +91,18 @@ Windows PowerShell:
     $env:PAPER_SAFE = "1"; python engine/bot/run_paper.py --strategies big_move_reversal --coins btc,eth
 
 ## Tools
-`tools/` holds two recorders. They only read public data, need no result collector and write to `data/`. Add `--once` for a
-single snapshot.
+`tools/` holds two recorders and two test tools. They only read public data and need no result collector. The recorders write to
+`data/`; add `--once` for a single snapshot.
 
     python tools/funding_scanner.py --once
     python tools/price_ladder_collector.py --once
 
-| File | What it records |
+| File | What it does |
 |---|---|
 | `funding_scanner.py` | Funding rates of BTC, ETH, SOL and XRP on five exchanges, and the widest gap |
 | `price_ladder_collector.py` | Polymarket "above" and "between" price markets, with two consistency checks |
 | `eth_reversal_test.py` | Replays the `big_move_reversal` rule on ETH 5m for any dates, from public data |
+| `check_trades.py` | Recomputes the trades of any bot from public results and shows how much rests on one day or a few trades |
 
 ## Names
 Each bot is named after its strategy. In `research/paper_bots.csv` a name ending in `_gated` had an extra filter and one
