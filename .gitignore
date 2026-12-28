@@ -25,3 +25,6 @@ __pycache__/
 venv/
 .idea/
 .vscode/
+
+# the published data sample
+!data_sample/*.csv.gz

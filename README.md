@@ -106,6 +106,10 @@ Each bot is named after its strategy. In `research/paper_bots.csv` a name ending
 ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rule is not documented here. Most rows of
 `guarded_reversal_low_price` are from before 11 October, when it had no price limit yet.
 
+## Data sample
+[`data_sample/`](data_sample/README.md) has three full days of BTC 5m and 15m markets: the order book at every second, the trades and
+the official winner of 1,152 markets. Use it to test an idea without running a recorder.
+
 ## Coming next
 More bots and experiments from the same project will be added after each one is cleaned and checked. That is why `research/paper_bots.csv` lists bots whose code is not here yet.
 
