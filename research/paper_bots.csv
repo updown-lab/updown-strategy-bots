@@ -611,7 +611,7 @@ P,big_move_reversal_realistic,ALL,B,2026-10-24,2026-11-02,10,10,0,454,254,4540.0
 P,big_move_reversal_gated,ALL,B,2026-10-24,2026-11-02,10,10,0,259,147,2590.0,169.387,6.54,1.037,6,4,82.509,2026-10-27,,18.898,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
 P,engine_big_move_reversal,ALL,B,2026-11-09,2026-11-12,4,4,0,157,90,1570.0,119.488,7.611,1.334,2,2,24.991,2026-11-11,,18.795,NOT SHOWN,too few trades/days,NOT SHOWN 135/1250 (read 11-13)
 P,big_move_reversal,ALL,B,2026-10-04,2026-11-14,42,42,0,1942,1042,19420.0,93.93,0.484,0.197,22,20,-42.784,2026-10-06,,5.305,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-09)
-P,other_rule_08,ALL,D,2026-10-05,2026-10-13,9,9,0,419,297,4190.0,82.435,1.967,0.941,5,4,22.059,2026-10-13,,6.065,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_with_market,ALL,D,2026-10-05,2026-10-13,9,9,0,419,297,4190.0,82.435,1.967,0.941,5,4,22.059,2026-10-13,,6.065,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,cross_frame_pair,ALL,E,2026-11-01,2026-11-02,2,2,0,183,114,766.04,66.887,8.732,1.925,2,0,16.074,2026-11-01,,17.62,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,price_path_match_15m,ALL,D,2026-10-14,2026-10-14,1,1,0,6,5,60.0,43.283,72.138,,1,0,0.0,2026-10-14,,,NOT SHOWN,too few trades/days,
 P,other_rule_09,ALL,B,2026-10-10,2026-11-02,17,24,7,64,58,640.0,33.24,5.194,1.05,12,5,19.417,2026-10-15,,14.885,NOT SHOWN,CI still allows a +2 %/USD edge,
@@ -637,7 +637,7 @@ P,big_move_reversal_alts,ALL,B,2026-10-30,2026-11-01,3,3,0,46,23,460.0,-51.579,-
 P,multi_frame_gate_15m,ALL,D,2026-10-01,2026-10-09,9,9,0,712,485,2431.75,-58.119,-2.39,-0.734,3,6,-101.667,2026-10-03,,3.991,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,selling_climax_realistic,ALL,B,2026-10-24,2026-10-30,6,7,1,98,43,980.0,-76.234,-7.779,-1.242,2,4,-96.055,2026-10-25,,4.501,NOT SHOWN,CI still allows a +2 %/USD edge,FAIL (read 11-13)
 P,active_hours_down_15m,ALL,B,2026-10-27,2026-11-01,6,6,0,635,313,1591.44,-80.682,-5.07,-1.166,2,4,-100.129,2026-10-28,,3.451,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-13)
-P,other_rule_11,ALL,D,2026-10-05,2026-10-24,20,20,0,1378,711,7127.52,-84.857,-1.191,-0.258,10,10,-233.271,2026-10-06,,7.862,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,ALL,D,2026-10-05,2026-10-24,20,20,0,1378,711,7127.52,-84.857,-1.191,-0.258,10,10,-233.271,2026-10-06,,7.862,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,up_up_down_bid_5m,ALL,E,2026-10-19,2026-10-24,6,6,0,96,42,960.0,-120.0,-12.5,-0.866,2,3,-170.0,2026-10-21,,15.79,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-13)
 P,pattern_price_table_gated,ALL,B,2026-10-25,2026-11-01,8,8,0,68,32,680.0,-120.973,-17.79,-1.451,1,7,-170.2,2026-10-25,,6.237,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
 P,big_move_reversal_sol,ALL,B,2026-10-30,2026-11-14,16,16,0,541,280,5410.0,-166.291,-3.074,-0.559,8,8,-237.124,2026-11-06,,7.711,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-09)
@@ -645,7 +645,7 @@ P,big_move_reversal_guarded,ALL,B,2026-10-10,2026-10-13,4,4,0,102,42,1020.0,-232
 P,late_expensive_side,ALL,D,2026-10-16,2026-10-24,9,9,0,2121,1598,21210.0,-247.111,-1.165,-0.721,6,3,-341.471,2026-10-23,,2.002,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,pattern_price_table_wide_gated,ALL,D,2026-10-25,2026-10-30,6,6,0,265,138,2650.0,-256.492,-9.679,-1.107,1,5,-390.038,2026-10-25,,7.455,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
 P,limit_bid_40,ALL,E,2026-10-04,2026-10-11,8,8,0,1619,621,7883.24,-263.728,-3.345,-0.75,3,5,-468.872,2026-10-06,,5.393,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_12,ALL,D,2026-10-05,2026-10-13,9,9,0,2114,1102,21140.0,-268.473,-1.27,-0.622,3,6,-483.983,2026-10-06,,2.732,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,ALL,D,2026-10-05,2026-10-13,9,9,0,2114,1102,21140.0,-268.473,-1.27,-0.622,3,6,-483.983,2026-10-06,,2.732,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,funding_fade,ALL,D,2026-10-01,2026-10-09,9,9,0,310,170,309885.57,-410.011,-0.132,-0.429,4,5,-852.92,2026-10-03,,0.472,FAIL,day CI excludes +2 %/USD,
 P,two_candle_reversal_before_open,ALL,B,2026-10-04,2026-10-11,8,8,0,2920,1534,29200.0,-432.954,-1.483,-0.873,4,4,-599.385,2026-10-09,,1.845,FAIL,day CI excludes +2 %/USD,
 P,pattern_price_table_wide_realistic,ALL,B,2026-10-24,2026-10-30,7,7,0,531,275,5310.0,-483.718,-9.11,-1.337,1,6,-682.177,2026-10-25,,4.243,NOT SHOWN,CI still allows a +2 %/USD edge,
@@ -690,16 +690,16 @@ P,average_price_speed_test,m05_D025,D,2026-11-01,2026-11-02,2,2,0,307,187,2961.1
 P,average_price_speed_test,m10_D050,D,2026-11-01,2026-11-02,2,2,0,191,119,1837.92,136.987,7.453,44.025,2,0,66.938,2026-11-01,51.912,7.785,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,average_price_speed_test,m05_DEST,D,2026-11-01,2026-11-02,2,2,0,280,169,2690.67,124.036,4.61,3.258,2,0,42.983,2026-11-01,37.066,7.383,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,average_price_speed_test,m10_DEST,D,2026-11-01,2026-11-02,2,2,0,225,138,2121.46,123.595,5.826,5.174,2,0,49.854,2026-11-01,51.912,8.033,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
-P,other_rule_12,eth_15m,D,2026-10-05,2026-10-13,9,9,0,242,136,2420.0,108.03,4.464,0.678,6,3,12.813,2026-10-10,22.843,17.373,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_08,btc_5m,D,2026-10-05,2026-10-13,9,9,0,227,164,2270.0,83.531,3.68,0.936,6,3,33.713,2026-10-13,6.12,11.389,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,eth_15m,D,2026-10-05,2026-10-13,9,9,0,242,136,2420.0,108.03,4.464,0.678,6,3,12.813,2026-10-10,22.843,17.373,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_with_market,btc_5m,D,2026-10-05,2026-10-13,9,9,0,227,164,2270.0,83.531,3.68,0.936,6,3,33.713,2026-10-13,6.12,11.389,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,average_price_spot_gated,m05,D,2026-10-25,2026-11-02,8,9,1,941,424,9165.21,82.348,0.898,0.127,5,3,-177.156,2026-11-02,156.009,14.757,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 1 FAIL (read 11-13)
-P,other_rule_12,btc_15m,D,2026-10-05,2026-10-13,9,9,0,253,139,2530.0,74.677,2.952,0.955,5,4,16.147,2026-10-10,23.986,9.008,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,btc_15m,D,2026-10-05,2026-10-13,9,9,0,253,139,2530.0,74.677,2.952,0.955,5,4,16.147,2026-10-10,23.986,9.008,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,limit_bid_40_last,btc_1h,E,2026-10-04,2026-10-11,8,8,0,115,52,569.4,74.1,13.014,1.385,6,2,29.1,2026-10-07,7.5,31.429,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,average_price_speed_test,m10_D075,D,2026-11-01,2026-11-02,2,2,0,160,99,1532.95,72.342,4.719,3.356,2,0,25.392,2026-11-01,51.912,7.476,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,limit_bid_40,btc_15m,E,2026-10-04,2026-10-11,8,8,0,376,159,1851.78,68.382,3.693,1.046,5,3,20.592,2026-10-08,7.5,10.612,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,engine_big_move_reversal,big_move_reversal_eth,B,2026-11-09,2026-11-12,4,4,0,44,27,440.0,61.163,13.901,2.278,4,0,25.846,2026-11-11,10.051,25.863,NOT SHOWN,too few trades/days,NOT SHOWN 135/1250 (read 11-13)
 P,price_path_match,k5,D,2026-10-13,2026-10-14,2,2,0,7,5,70.0,58.077,82.967,1.618,2,0,11.096,2026-10-14,25.21,183.443,NOT SHOWN,too few trades/days,
-P,other_rule_11,C10,D,2026-10-05,2026-10-24,20,20,0,224,122,1158.78,55.923,4.826,0.792,12,8,18.302,2026-10-06,6.702,16.773,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C10,D,2026-10-05,2026-10-24,20,20,0,224,122,1158.78,55.923,4.826,0.792,12,8,18.302,2026-10-06,6.702,16.773,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,limit_bid_40_last,btc_4h,E,2026-10-04,2026-10-11,8,8,0,29,16,145.0,55.0,37.931,1.231,6,2,17.5,2026-10-05,7.5,98.328,NOT SHOWN,too few trades/days,
 P,funding_fade,SLOW_band,D,2026-10-01,2026-10-09,9,9,0,56,32,55994.44,53.278,0.095,0.385,4,5,-35.468,2026-10-09,76.995,0.579,FAIL,day CI excludes +2 %/USD,
 P,average_price_speed_test,m05_D050,D,2026-11-01,2026-11-02,2,2,0,251,149,2442.28,49.307,2.019,2.235,2,0,13.621,2026-11-01,37.066,3.79,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
@@ -715,17 +715,17 @@ P,cross_frame_pair,k180,E,2026-11-01,2026-11-02,2,2,0,64,38,257.15,35.442,13.783
 P,other_rule_09,btc_4h,B,2026-10-10,2026-11-02,17,24,7,34,32,340.0,33.281,9.789,1.75,15,2,23.896,2026-10-15,2.99,20.749,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,big_move_reversal,btc_4h,B,2026-10-05,2026-10-08,4,4,0,4,4,40.0,33.026,82.565,51.885,4,0,24.391,2026-10-07,8.635,85.684,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-09)
 P,average_price_first,m10,D,2026-10-16,2026-10-16,1,1,0,40,27,385.0,29.65,7.701,,1,0,0.0,2026-10-16,23.986,,NOT SHOWN,too few trades/days,
-P,other_rule_11,C2,D,2026-10-05,2026-10-24,20,20,0,133,73,687.63,28.949,4.21,0.561,12,8,5.711,2026-10-06,5.919,18.91,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C2,D,2026-10-05,2026-10-24,20,20,0,133,73,687.63,28.949,4.21,0.561,12,8,5.711,2026-10-06,5.919,18.91,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,multi_frame_gate_15m,15m_shadow,D,2026-10-01,2026-10-09,8,9,1,368,262,1255.6,27.809,2.215,0.516,3,5,-13.476,2026-10-03,2.363,10.633,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,big_move_reversal_alts,var_A_doge,B,2026-10-31,2026-11-01,2,2,0,3,3,30.0,26.779,89.262,2.979,2,0,8.895,2026-10-31,8.989,147.991,NOT SHOWN,too few trades/days,
-P,other_rule_11,C8,D,2026-10-05,2026-10-23,19,19,0,128,70,661.81,26.506,4.005,0.529,10,9,3.268,2026-10-06,5.919,18.845,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C8,D,2026-10-05,2026-10-23,19,19,0,128,70,661.81,26.506,4.005,0.529,10,9,3.268,2026-10-06,5.919,18.845,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,engine_big_move_reversal,big_move_reversal_thin_btc,B,2026-11-10,2026-11-12,3,3,0,9,6,90.0,25.344,28.16,1.548,2,1,7.515,2026-11-11,9.65,63.824,NOT SHOWN,too few trades/days,NOT SHOWN 135/1250 (read 11-13)
 P,price_path_match_15m,k3,D,2026-10-14,2026-10-14,1,1,0,4,3,40.0,25.264,63.16,,1,0,0.0,2026-10-14,13.404,,NOT SHOWN,too few trades/days,
 P,price_path_match,k3,D,2026-10-13,2026-10-14,2,2,0,11,5,110.0,25.019,22.745,0.396,1,1,-19.05,2026-10-13,26.526,135.214,NOT SHOWN,too few trades/days,
 P,reversal_bid_15m_gated,main,E,2026-10-25,2026-11-02,9,9,0,98,53,294.0,24.0,8.163,0.86,5,3,6.0,2026-10-26,3.0,26.764,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
-P,other_rule_08,btc_15m,D,2026-10-06,2026-10-13,8,8,0,23,17,230.0,23.718,10.312,1.282,6,2,12.746,2026-10-10,6.12,26.072,NOT SHOWN,too few trades/days,
+P,guarded_reversal_with_market,btc_15m,D,2026-10-06,2026-10-13,8,8,0,23,17,230.0,23.718,10.312,1.282,6,2,12.746,2026-10-10,6.12,26.072,NOT SHOWN,too few trades/days,
 P,reversal_bid_15m_realistic,main,E,2026-10-24,2026-11-02,10,10,0,103,55,309.0,21.0,6.796,0.742,5,4,3.0,2026-10-26,3.0,24.748,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-13)
-P,other_rule_11,C3,D,2026-10-05,2026-10-24,20,20,0,236,125,1220.7,19.933,1.633,0.309,11,9,-7.277,2026-10-06,6.702,12.005,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C3,D,2026-10-05,2026-10-24,20,20,0,236,125,1220.7,19.933,1.633,0.309,11,9,-7.277,2026-10-06,6.702,12.005,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,two_candle_reversal_before_open,eth_4h,B,2026-10-04,2026-10-11,8,8,0,22,13,220.0,19.511,8.869,0.351,5,3,1.226,2026-10-08,9.65,58.446,NOT SHOWN,too few trades/days,
 P,big_move_reversal,eth_4h,B,2026-10-05,2026-10-08,2,4,2,2,2,20.0,18.19,90.949,16.384,2,0,8.54,2026-10-08,9.65,101.829,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-09)
 P,reversal_bid_15m,main,E,2026-10-22,2026-11-02,12,12,0,275,140,825.0,15.0,1.818,0.251,6,5,-6.0,2026-10-27,3.0,16.0,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-13)
@@ -736,8 +736,8 @@ P,price_path_match_1h,k4,D,2026-10-14,2026-10-14,1,1,0,1,1,10.0,12.335,123.353,,
 P,limit_bid_40,btc_4h,E,2026-10-04,2026-10-11,8,8,0,30,13,149.1,11.15,7.478,0.341,4,3,-8.85,2026-10-05,7.5,50.445,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,price_path_match_15m,k2,D,2026-10-14,2026-10-14,1,1,0,1,1,10.0,10.469,104.693,,1,0,0.0,2026-10-14,10.469,,NOT SHOWN,too few trades/days,
 P,big_move_reversal,btc_1h,B,2026-10-04,2026-10-09,6,6,0,14,8,140.0,9.395,6.711,0.337,3,3,-7.366,2026-10-09,9.65,45.728,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-09)
-P,other_rule_12,eth_4h,D,2026-10-11,2026-10-11,1,1,0,1,1,10.0,8.539,85.389,,1,0,0.0,2026-10-11,8.539,,NOT SHOWN,too few trades/days,
-P,other_rule_08,eth_15m,D,2026-10-06,2026-10-11,6,6,0,19,13,190.0,8.39,4.416,0.306,4,2,-3.087,2026-10-09,6.12,32.71,NOT SHOWN,too few trades/days,
+P,guarded_reversal_low_price,eth_4h,D,2026-10-11,2026-10-11,1,1,0,1,1,10.0,8.539,85.389,,1,0,0.0,2026-10-11,8.539,,NOT SHOWN,too few trades/days,
+P,guarded_reversal_with_market,eth_15m,D,2026-10-06,2026-10-11,6,6,0,19,13,190.0,8.39,4.416,0.306,4,2,-3.087,2026-10-09,6.12,32.71,NOT SHOWN,too few trades/days,
 P,average_price_speed_test,m05last_D050,D,2026-11-01,2026-11-02,2,2,0,91,44,910.0,8.377,0.921,0.136,1,1,-26.602,2026-11-01,80.286,14.184,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,late_favourite,ETH15,B,2026-11-01,2026-11-02,2,2,0,72,69,360.0,7.732,2.148,0.568,1,1,-2.946,2026-11-02,0.765,9.565,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,late_favourite,BTC5,B,2026-11-01,2026-11-02,2,2,0,357,334,1784.6,7.684,0.431,0.345,1,1,-7.291,2026-11-01,0.64,2.876,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
@@ -758,7 +758,7 @@ P,activity_switch,lag5_us_shadow,D,2026-10-02,2026-10-10,9,9,0,183,58,276.6,0.41
 P,other_rule_09,eth_4h,B,2026-10-11,2026-11-02,13,23,10,30,26,300.0,-0.042,-0.014,-0.002,9,4,-5.565,2026-10-14,3.158,13.466,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,other_rule_10,sol_4h,B,2026-10-03,2026-10-10,8,8,0,39,37,390.0,-0.074,-0.019,-0.006,6,2,-3.312,2026-10-04,1.793,6.661,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,big_move_reversal_eth_bid,A,E,2026-11-01,2026-11-02,2,2,0,4,2,12.24,-0.24,-1.961,-0.039,1,1,-3.18,2026-11-01,2.94,96.039,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
-P,other_rule_11,C9,D,2026-10-05,2026-10-23,19,19,0,60,32,310.09,-0.767,-0.247,-0.021,9,10,-14.71,2026-10-06,5.919,22.765,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C9,D,2026-10-05,2026-10-23,19,19,0,60,32,310.09,-0.767,-0.247,-0.021,9,10,-14.71,2026-10-06,5.919,22.765,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,limit_bid_40_c,btc_1h,E,2026-10-04,2026-10-11,8,8,0,128,51,631.8,-0.8,-0.127,-0.011,5,3,-38.3,2026-10-11,7.5,23.053,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,big_move_reversal_alts,var_B_xrp,B,2026-10-31,2026-11-01,2,2,0,2,1,20.0,-1.168,-5.839,-0.06,1,1,-10.336,2026-10-31,9.168,185.301,NOT SHOWN,too few trades/days,
 P,big_move_reversal_alts,var_A_bnb,B,2026-10-30,2026-11-01,3,3,0,11,6,110.0,-1.408,-1.28,-0.087,2,1,-9.604,2026-11-01,8.724,27.472,NOT SHOWN,too few trades/days,
@@ -766,10 +766,10 @@ P,other_rule_10,btc_4h,B,2026-10-03,2026-10-11,9,9,0,45,40,450.0,-1.645,-0.366,-
 P,price_path_match_60s_average,k3,D,2026-10-14,2026-10-16,2,3,1,2,1,20.0,-1.818,-9.09,-0.096,1,1,-10.357,2026-10-14,8.539,176.089,NOT SHOWN,too few trades/days,
 P,near_certain_late_buy_gated,taker_z20,D,2026-10-25,2026-11-02,9,9,0,552,518,5428.14,-2.651,-0.049,-0.055,5,4,-24.017,2026-11-01,32.939,1.706,FAIL,day CI excludes +2 %/USD,filter set 1 FAIL (read 11-13)
 P,other_rule_10,eth_4h,B,2026-10-03,2026-10-11,9,9,0,46,42,460.0,-2.818,-0.613,-0.162,5,4,-8.631,2026-10-04,1.929,6.796,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_11,C4,D,2026-10-05,2026-10-24,20,20,0,66,35,341.09,-3.502,-1.027,-0.096,11,9,-17.445,2026-10-06,5.919,19.985,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C4,D,2026-10-05,2026-10-24,20,20,0,66,35,341.09,-3.502,-1.027,-0.096,11,9,-17.445,2026-10-06,5.919,19.985,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,active_hours_down_15m,control,B,2026-10-27,2026-11-01,6,6,0,549,284,1376.91,-3.782,-0.275,-0.057,2,4,-48.085,2026-10-29,3.273,9.152,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-13)
 P,other_rule_10,xrp_4h,B,2026-10-03,2026-10-10,8,8,0,40,37,400.0,-4.743,-1.186,-0.209,6,2,-10.68,2026-10-04,2.127,9.918,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_12,btc_4h,D,2026-10-06,2026-10-11,6,6,0,16,8,160.0,-5.779,-3.612,-0.159,2,4,-26.291,2026-10-11,10.469,40.927,NOT SHOWN,too few trades/days,
+P,guarded_reversal_low_price,btc_4h,D,2026-10-06,2026-10-11,6,6,0,16,8,160.0,-5.779,-3.612,-0.159,2,4,-26.291,2026-10-11,10.469,40.927,NOT SHOWN,too few trades/days,
 P,big_move_reversal,btc_5m,B,2026-10-04,2026-11-14,42,42,0,944,501,9440.0,-7.013,-0.074,-0.028,20,22,-97.426,2026-10-06,10.906,5.149,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-09)
 P,cross_frame_pair,k240,E,2026-11-01,2026-11-02,2,2,0,22,10,57.89,-9.286,-16.04,-0.494,1,1,-14.044,2026-11-01,9.579,47.618,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,price_path_match,k2_v110_v112,D,2026-10-12,2026-10-13,2,2,0,3,1,30.0,-9.948,-33.161,-0.916,1,1,-10.406,2026-10-13,10.906,37.814,NOT SHOWN,too few trades/days,
@@ -777,8 +777,8 @@ P,near_certain_late_buy_realistic,maker,E,2026-10-24,2026-11-02,10,10,0,399,394,
 P,price_path_match_60s_average,k4,D,2026-10-15,2026-10-15,1,1,0,1,0,10.0,-10.364,-103.64,,0,1,0.0,2026-10-15,-10.364,,NOT SHOWN,too few trades/days,
 P,price_path_match_60s_average,k6,D,2026-10-16,2026-10-16,1,1,0,1,0,10.0,-10.392,-103.92,,0,1,0.0,2026-10-16,-10.392,,NOT SHOWN,too few trades/days,
 P,price_path_match,k3_v110_v112,D,2026-10-13,2026-10-13,1,1,0,1,0,10.0,-10.448,-104.48,,0,1,0.0,2026-10-13,-10.448,,NOT SHOWN,too few trades/days,
-P,other_rule_11,C6,D,2026-10-05,2026-10-23,16,19,3,39,19,201.77,-11.42,-5.66,-0.412,6,10,-21.078,2026-10-22,6.428,21.282,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_11,C7,D,2026-10-05,2026-10-23,16,19,3,39,19,201.77,-11.42,-5.66,-0.412,6,10,-21.078,2026-10-22,6.428,21.282,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C6,D,2026-10-05,2026-10-23,16,19,3,39,19,201.77,-11.42,-5.66,-0.412,6,10,-21.078,2026-10-22,6.428,21.282,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C7,D,2026-10-05,2026-10-23,16,19,3,39,19,201.77,-11.42,-5.66,-0.412,6,10,-21.078,2026-10-22,6.428,21.282,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,big_move_reversal_alts,var_A_xrp,B,2026-10-31,2026-11-01,2,2,0,5,2,50.0,-13.126,-26.252,-0.465,1,1,-20.674,2026-10-31,8.989,84.377,NOT SHOWN,too few trades/days,
 P,near_certain_late_buy_gated,maker,E,2026-10-25,2026-11-02,9,9,0,364,359,3640.0,-13.737,-0.377,-0.592,6,3,-19.596,2026-10-25,0.101,0.872,FAIL,day CI excludes +2 %/USD,filter set 1 FAIL (read 11-13)
 P,active_hours_down_15m,primary,B,2026-10-27,2026-10-30,3,4,1,17,6,42.4,-13.849,-32.663,-1.813,1,2,-13.996,2026-10-30,2.967,2.647,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
@@ -801,8 +801,8 @@ P,pattern_price_table,match_k2,B,2026-10-11,2026-10-31,10,21,11,23,12,230.0,-27.
 P,near_certain_late_buy,taker_z20,D,2026-10-17,2026-11-02,17,17,0,2089,2013,19660.5,-28.774,-0.146,-0.252,9,8,-72.678,2026-10-29,34.909,0.992,FAIL,day CI excludes +2 %/USD,
 P,price_path_match,k4_v110_v112,D,2026-10-13,2026-10-13,1,1,0,3,0,30.0,-31.421,-104.737,,0,1,0.0,2026-10-13,-10.378,,NOT SHOWN,too few trades/days,
 P,price_path_match,k4,D,2026-10-13,2026-10-15,3,3,0,7,2,70.0,-32.272,-46.103,-0.993,1,2,-43.178,2026-10-15,10.906,44.906,NOT SHOWN,too few trades/days,
-P,other_rule_11,C5,D,2026-10-05,2026-10-24,20,20,0,124,62,641.25,-32.68,-5.096,-0.753,9,11,-46.392,2026-10-05,6.428,8.161,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_08,eth_5m,D,2026-10-05,2026-10-11,7,7,0,150,103,1500.0,-33.204,-2.214,-0.591,3,4,-65.544,2026-10-06,6.12,5.131,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,pattern_table_1h,C5,D,2026-10-05,2026-10-24,20,20,0,124,62,641.25,-32.68,-5.096,-0.753,9,11,-46.392,2026-10-05,6.428,8.161,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_with_market,eth_5m,D,2026-10-05,2026-10-11,7,7,0,150,103,1500.0,-33.204,-2.214,-0.591,3,4,-65.544,2026-10-06,6.12,5.131,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,selling_climax_loose,btc_5m,D,2026-10-16,2026-10-24,9,9,0,218,115,2180.0,-34.465,-1.581,-0.131,3,6,-182.18,2026-10-21,20.774,22.039,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,limit_bid_40_c,btc_15m,E,2026-10-04,2026-10-11,8,8,0,472,189,2327.74,-40.079,-1.722,-0.54,3,5,-82.263,2026-10-09,7.5,4.532,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,limit_bid_40_b,btc_1h,E,2026-10-04,2026-10-11,8,8,0,144,55,709.2,-41.2,-5.809,-0.7,2,5,-67.4,2026-10-04,7.5,10.454,NOT SHOWN,CI still allows a +2 %/USD edge,
@@ -813,13 +813,13 @@ P,big_move_reversal,eth_15m,B,2026-10-04,2026-10-09,6,6,0,36,17,360.0,-46.608,-1
 P,limit_bid_40,btc_1h,E,2026-10-04,2026-10-11,8,8,0,116,42,577.0,-52.0,-9.012,-0.774,3,5,-75.0,2026-10-06,7.5,13.821,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,activity_switch,lead15_wide_shadow,D,2026-10-01,2026-10-11,11,11,0,223,164,860.3,-53.641,-6.235,-1.877,3,8,-61.281,2026-10-07,1.67,0.276,FAIL,day CI excludes +2 %/USD,
 P,big_move_reversal,eth_1h,B,2026-10-05,2026-10-08,3,4,1,11,3,110.0,-56.701,-51.547,-2.697,0,3,-46.372,2026-10-05,8.895,-14.083,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-09)
-P,other_rule_12,btc_1h,D,2026-10-05,2026-10-11,7,7,0,61,31,610.0,-56.868,-9.323,-0.831,2,5,-88.073,2026-10-06,9.65,12.668,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,btc_1h,D,2026-10-05,2026-10-11,7,7,0,61,31,610.0,-56.868,-9.323,-0.831,2,5,-88.073,2026-10-06,9.65,12.668,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,pattern_price_table_wide_gated,match,D,2026-10-25,2026-10-30,6,6,0,87,46,870.0,-57.898,-6.655,-0.437,2,4,-148.217,2026-10-25,9.265,23.177,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
 P,big_move_reversal_alts,var_A_hype,B,2026-10-30,2026-11-01,3,3,0,25,11,250.0,-62.656,-25.062,-1.483,0,3,-59.096,2026-10-30,8.75,8.071,NOT SHOWN,too few trades/days,
 P,active_hours_down_15m,replica,B,2026-10-27,2026-10-30,3,4,1,69,23,172.13,-63.05,-36.63,-22.59,0,3,-43.871,2026-10-27,2.865,-33.452,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
 P,big_move_reversal_sol,var_B_sol,B,2026-11-01,2026-11-14,14,14,0,176,91,1760.0,-68.565,-3.896,-0.539,8,6,-103.806,2026-11-06,9.457,10.265,NOT SHOWN,CI still allows a +2 %/USD edge,NOT SHOWN (read 11-09)
-P,other_rule_12,eth_5m,D,2026-10-05,2026-10-13,9,9,0,683,354,6830.0,-69.848,-1.023,-0.306,4,5,-153.892,2026-10-07,79.461,5.518,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_12,eth_1h,D,2026-10-05,2026-10-11,7,7,0,53,25,530.0,-70.078,-13.222,-0.802,4,3,-97.191,2026-10-11,10.035,19.103,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,eth_5m,D,2026-10-05,2026-10-13,9,9,0,683,354,6830.0,-69.848,-1.023,-0.306,4,5,-153.892,2026-10-07,79.461,5.518,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,eth_1h,D,2026-10-05,2026-10-11,7,7,0,53,25,530.0,-70.078,-13.222,-0.802,4,3,-97.191,2026-10-11,10.035,19.103,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,selling_climax_realistic,btc_5m,B,2026-10-24,2026-10-30,6,7,1,98,43,980.0,-76.234,-7.779,-1.242,2,4,-96.055,2026-10-25,34.85,4.501,NOT SHOWN,CI still allows a +2 %/USD edge,FAIL (read 11-13)
 P,average_price_spot,m05last,D,2026-10-16,2026-10-24,9,9,0,771,254,7501.4,-79.837,-1.064,-0.091,3,6,-658.932,2026-10-16,489.314,21.757,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,average_price_speed_test,m05last_D075,D,2026-11-01,2026-11-02,2,2,0,86,38,849.93,-85.845,-10.1,-0.862,1,1,-92.719,2026-11-01,80.286,12.866,NOT SHOWN,too few trades/days,NOT SHOWN (read 11-13)
@@ -843,14 +843,14 @@ P,two_candle_reversal_at_open,btc_1h,D,2026-10-04,2026-10-11,8,8,0,90,44,900.0,-
 P,pattern_price_table_wide,match,D,2026-10-15,2026-10-30,16,16,0,197,104,1970.0,-124.342,-6.312,-0.693,7,9,-214.661,2026-10-25,9.265,11.536,NOT SHOWN,CI still allows a +2 %/USD edge,FAIL official read 11-01
 P,late_expensive_side,LATE,D,2026-10-16,2026-10-24,9,9,0,995,792,9950.0,-128.233,-1.289,-1.098,2,7,-189.501,2026-10-23,4.914,1.012,FAIL,day CI excludes +2 %/USD,
 P,pattern_price_table_wide_realistic,match,B,2026-10-24,2026-10-30,7,7,0,105,51,1050.0,-153.378,-14.607,-0.982,2,5,-243.697,2026-10-25,9.265,14.56,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_11,C1,D,2026-10-05,2026-10-24,20,20,0,329,154,1702.63,-156.38,-9.185,-2.067,7,13,-180.385,2026-10-12,6.702,-0.475,FAIL,day CI excludes +2 %/USD,
+P,pattern_table_1h,C1,D,2026-10-05,2026-10-24,20,20,0,329,154,1702.63,-156.38,-9.185,-2.067,7,13,-180.385,2026-10-12,6.702,-0.475,FAIL,day CI excludes +2 %/USD,
 P,two_candle_reversal_at_open,eth_15m,D,2026-10-04,2026-10-11,8,8,0,345,187,3450.0,-161.041,-4.668,-0.665,4,4,-249.51,2026-10-10,18.116,9.093,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,pattern_price_table_wide,above,D,2026-10-15,2026-10-24,10,10,0,169,95,1690.0,-161.918,-9.581,-0.958,5,5,-197.705,2026-10-16,7.549,10.018,NOT SHOWN,CI still allows a +2 %/USD edge,FAIL official read 11-01
 P,limit_bid_40_last,btc_15m,E,2026-10-04,2026-10-11,8,8,0,390,143,1921.8,-189.298,-9.85,-1.668,2,6,-219.298,2026-10-04,7.5,1.728,FAIL,day CI excludes +2 %/USD,
 P,average_price_spot,m05,D,2026-10-16,2026-10-24,9,9,0,2185,1067,21311.6,-195.753,-0.919,-0.299,5,4,-465.065,2026-10-19,153.2,5.096,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,pattern_price_table_wide_gated,at30,D,2026-10-25,2026-10-30,6,6,0,178,92,1780.0,-198.595,-11.157,-1.375,2,4,-241.82,2026-10-25,7.956,4.749,NOT SHOWN,CI still allows a +2 %/USD edge,filter set 2 FAIL (read 11-13)
 P,two_candle_reversal_at_open,btc_5m,D,2026-10-04,2026-10-11,8,8,0,1017,538,10170.0,-249.412,-2.452,-0.701,3,5,-455.073,2026-10-06,43.64,4.405,NOT SHOWN,CI still allows a +2 %/USD edge,
-P,other_rule_12,btc_5m,D,2026-10-05,2026-10-13,9,9,0,805,408,8050.0,-257.146,-3.194,-0.734,3,6,-461.962,2026-10-06,42.065,5.332,NOT SHOWN,CI still allows a +2 %/USD edge,
+P,guarded_reversal_low_price,btc_5m,D,2026-10-05,2026-10-13,9,9,0,805,408,8050.0,-257.146,-3.194,-0.734,3,6,-461.962,2026-10-06,42.065,5.332,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,average_price_futures_realistic,m05,B,2026-10-24,2026-11-02,10,10,0,2011,1177,19741.1,-281.025,-1.424,-0.669,7,3,-376.261,2026-10-27,156.009,2.75,NOT SHOWN,CI still allows a +2 %/USD edge,"m05/m05last FAIL, m10 NOT SHOWN (read 11-13)"
 P,limit_bid_40,btc_5m,E,2026-10-04,2026-10-11,8,8,0,1097,407,5305.36,-291.26,-5.49,-0.939,3,5,-449.531,2026-10-06,10.121,5.969,NOT SHOWN,CI still allows a +2 %/USD edge,
 P,pattern_price_table_wide_realistic,at30,B,2026-10-24,2026-10-30,7,7,0,426,224,4260.0,-330.34,-7.754,-1.213,2,5,-438.48,2026-10-25,9.265,4.777,NOT SHOWN,CI still allows a +2 %/USD edge,

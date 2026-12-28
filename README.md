@@ -72,6 +72,12 @@ Tested on Windows 11. Linux and macOS should work but this version was not run t
 | `late_favourite.py` | Buys the late favourite at 0.90 to 0.97 (settles by itself, no collector needed) |
 | `reversal_bid_15m.py`, `up_up_down_bid_5m.py` | Resting bids at 0.50 before the open |
 | `pattern_limit_bids.py` | Resting bids by candle pattern, with a queue model (`pattern_limit_bids_cells.csv` holds its table) |
+| `selling_climax.py` / `selling_climax.py loose` | Buys Up twice after a heavy, wide falling candle |
+| `late_expensive_side.py` | Buys the side priced 0.65 to 0.90 when Bitcoin has moved little |
+| `cross_frame_pair.py` | Opposite sides of a 15m market and its last 5m market, one leg as a resting bid (settles by itself) |
+| `guarded_reversal.py low_price` / `with_market` / `with_market_4h` | Two-candle reversal at the open with limits on spread and price |
+| `pattern_table_1h.py` | 1h table of past results against the real cost, ten versions at once |
+| `big_move_reversal_eth_bid.py` | ETH signals of `big_move_reversal` with resting bids at 0.50 and 0.51. Run `big_move_reversal.py` at the same time |
 | `active_hours_down_15m.py` | Buys Down after Up-Down in active hours. Needs `data/market_class.json`: `{"block": <UTC start of the 4 h block>, "class": "CALM"/"MID"/"ACTIVE"}`. Without it the bot only logs skips |
 
 `engine/` is a separate event-driven engine with strategy plug-ins. It writes to `engine/bot/state/`. Run it from the
@@ -97,11 +103,11 @@ single snapshot.
 
 ## Names
 Each bot is named after its strategy. In `research/paper_bots.csv` a name ending in `_gated` had an extra filter and one
-ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rule is not documented here.
+ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rule is not documented here. Most rows of
+`guarded_reversal_low_price` are from before 11 October, when it had no price limit yet.
 
 ## Coming next
-This is the first part. More bots and experiments from the same project will be added in the coming days, after each
-one is cleaned and checked. That is why `research/paper_bots.csv` lists bots whose code is not here yet.
+More bots and experiments from the same project will be added after each one is cleaned and checked. That is why `research/paper_bots.csv` lists bots whose code is not here yet.
 
 ## What the paper results do not show
 - A paper fill assumes the shown size was still there. Real orders can be rejected when the price has moved.
