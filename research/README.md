@@ -16,6 +16,7 @@ it may save you some time.
 | `paper_bots.csv` | the paper bots and their arms (arm `ALL` is the bot total): days, trades, stake, net, % per USD, day t-statistic, days up/down, net without the best day, fill grade, verdict |
 | `paper_bots_by_day.csv` | the same bots, one row per bot and UTC day |
 | `delay_ladder_signals.csv` | `average_price_speed_test`: the same signals priced at seven delays, one row per signal and delay |
+| `delay_replays.csv` | the two 8-day replays of the average price rules, one row per signal and delay |
 | `EARLIER_STUDIES.md` | eleven older studies on Binance and Polymarket, summarised |
 | `GUIDE.md` | basics, weaknesses, challenges and what a trader needs |
 
@@ -113,6 +114,48 @@ Notes: level D fills, less than two days. The last hours of 2 November are left 
 lagged, so counts differ slightly from `paper_bots.csv`. Signals are in random order, and market time and side are
 left out on purpose. `m05last` is dominated by one 1-cent long shot (+989 USD), so its totals mean nothing.
 Two signals have no recorded result.
+
+## Two 8-day replays
+
+`delay_replays.csv` holds the two longer replays, 3,012 signals in 13,260 rows. The recorded order book was read again at
+each delay after the decision, and a 10 USD buy was walked up to the same limit: the decision price plus 3 cents. The decision price is the best ask for
+spot, and the average paper fill price for futures.
+
+- **spot:** all m10 decisions of `average_price_spot` over 8 days in late October (1,408 signals).
+- **futures:** the m10 signals that `average_price_futures` filled on paper, 26 October to 2 November (1,604 signals).
+
+"Same signals" keeps only the signals that filled at every delay. t is the day t-statistic over 8 days.
+
+| replay | delay | all fills | t | same signals | t |
+|---|---:|---:|---:|---:|---:|
+| spot | 300 ms | 1,210, +13.4% | 2.42 | 855, -5.6% | -1.16 |
+| spot | 500 ms | 1,138, +8.8% | 1.48 | 855, -6.5% | -1.36 |
+| spot | 700 ms | 1,100, +5.8% | 0.95 | 855, -5.9% | -1.23 |
+| spot | 1,000 ms | 1,033, +1.8% | 0.30 | 855, -5.4% | -1.14 |
+| spot | 1,500 ms | 951, -3.1% | -0.60 | 855, -5.4% | -1.09 |
+| spot | 2,000 ms | 928, -6.3% | -1.23 | 855, -5.4% | -1.10 |
+| futures | 500 ms | 1,184, +9.1% | 2.10 | 986, +7.6% | 1.52 |
+| futures | 700 ms | 1,088, +6.8% | 1.39 | 986, +7.4% | 1.46 |
+| futures | 1,000 ms | 1,003, +5.6% | 1.16 | 986, +6.1% | 1.24 |
+
+This agrees with the short test above. On the same signals the return changes little with delay, and most of the fall in
+"all fills" comes from orders that stop filling. In the spot replay, the 332 signals that filled at 300 ms but not at
+2,000 ms made +66.6% at 300 ms.
+
+The sign of the "same signals" column depends on the cutoff, so do not read it as a result. If the spot replay is cut at
+1,000 ms, 999 signals fill at all four delays and make +6.0%, +5.2%, +5.4% and +2.7%. Cut at 2,000 ms, the 855 that are left
+make about -5.5%. Both are within noise.
+
+What this does not show:
+- **No profit.** The futures replay had a rule fixed in advance, with 5 shares and a different limit at each delay. It
+  failed: +108 USD at 0.5 s with t 1.80, where 2.0 was needed. The table above uses one common limit and was computed
+  later, so it is descriptive.
+- **Real fills.** A replay assumes the size shown in the book could be taken. The signals that vanish first are the ones a
+  real order is most likely to miss.
+- **Independent evidence.** The two replays share six days and the same market moves.
+- "Same signals" is a selected group, because the price had to stay inside the limit.
+
+`day_code` groups the signals of one day; the codes are not in date order. Market time and side are left out on purpose.
 
 ## Honest limits
 
