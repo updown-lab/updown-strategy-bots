@@ -100,6 +100,7 @@ single snapshot.
 |---|---|
 | `funding_scanner.py` | Funding rates of BTC, ETH, SOL and XRP on five exchanges, and the widest gap |
 | `price_ladder_collector.py` | Polymarket "above" and "between" price markets, with two consistency checks |
+| `eth_reversal_test.py` | Replays the `big_move_reversal` rule on ETH 5m for any dates, from public data |
 
 ## Names
 Each bot is named after its strategy. In `research/paper_bots.csv` a name ending in `_gated` had an extra filter and one
@@ -116,7 +117,8 @@ More bots and experiments from the same project will be added after each one is 
 ## What the paper results do not show
 - A paper fill assumes the shown size was still there. Real orders can be rejected when the price has moved.
 - All results here used the old taker fee, `0.07 * p * (1 - p)` per share. The bots now use the rates of 28 December 2026: 0.05 for BTC
-  5m and 15m, 0.01 for every other crypto market. A new run is therefore not directly comparable with the old results. If the fee changes
+  5m and 15m, 0.01 for every other crypto market. A new run is therefore not directly comparable with the old results; see
+  [`research/FEE_UPDATE.md`](research/FEE_UPDATE.md). If the fee changes
   again, edit `bots/fees.py` (and `engine/bot/engine/fees.py`).
 - Trade prints arrive late. Using them at their own timestamp gives look-ahead.
 

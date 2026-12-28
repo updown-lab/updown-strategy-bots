@@ -17,6 +17,9 @@ it may save you some time.
 | `paper_bots_by_day.csv` | the same bots, one row per bot and UTC day |
 | `delay_ladder_signals.csv` | `average_price_speed_test`: the same signals priced at seven delays, one row per signal and delay |
 | `delay_replays.csv` | the two 8-day replays of the average price rules, one row per signal and delay |
+| `FEE_UPDATE.md` | what the December 2026 fee cut changes, and a new test of the ETH rule on unseen days |
+| `fee_recalculation.csv` | old paper trades at the old and the new fee, one row per bot, arm, coin and frame |
+| `eth_unseen_test.csv` | the 914 signals of the ETH test |
 | `EARLIER_STUDIES.md` | eleven older studies on Binance and Polymarket, summarised |
 | `GUIDE.md` | basics, weaknesses, challenges and what a trader needs |
 
@@ -30,7 +33,8 @@ Money figures are in USD. All of them are paper (simulated).
 - **Fees are always charged.** These studies used the taker fee of that time, `0.07 * p * (1 - p)` per
   share at price `p`. That is about 1.75 cents a share at 0.50, so a 50/50 coin flip
   bought at 0.50 loses money. By December 2026 the rate had fallen to 0.05 for BTC 5m and 15m and 0.01 for other
-  crypto markets. The results have not been recalculated.
+  crypto markets. The other files keep the old fee; [`FEE_UPDATE.md`](FEE_UPDATE.md) shows the
+  difference.
 - **Days are the sample, not trades.** Trades on the same day move together, so the
   statistics are grouped by day. A day t-statistic below 2 means "not shown".
 - **Fill grades.** Paper results depend on how a fill is assumed:
