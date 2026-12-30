@@ -113,6 +113,12 @@ ending in `_realistic` used stricter fills. `other_rule_NN` marks bots whose rul
 [`data_sample/`](data_sample/README.md) has three full days of BTC 5m and 15m markets: the order book at every second, the trades and
 the official winner of 1,152 markets. Use it to test an idea without running a recorder.
 
+## Price paths
+[`price_paths/`](price_paths/README.md) has 48,250 BTC and ETH 5-minute markets from August to November 2026: one price every
+10 seconds and the official winner. Use it to test an idea in seconds.
+
+    python price_paths/read_paths.py --coin btc --second 60
+
 ## Coming next
 More bots and experiments from the same project will be added after each one is cleaned and checked. That is why `research/paper_bots.csv` lists bots whose code is not here yet.
 
