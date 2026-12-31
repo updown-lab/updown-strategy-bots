@@ -79,6 +79,9 @@ Tested on Windows 11. Linux and macOS should work but this version was not run t
 | `guarded_reversal.py low_price` / `with_market` / `with_market_4h` | Two-candle reversal at the open with limits on spread and price |
 | `pattern_table_1h.py` | 1h table of past results against the real cost, ten versions at once |
 | `big_move_reversal_eth_bid.py` | ETH signals of `big_move_reversal` with resting bids at 0.50 and 0.51. Run `big_move_reversal.py` at the same time |
+| `limit_bid_40.py` | Resting buy at 0.40 at the open of BTC 5m, 15m, 1h and 4h markets, side chosen by past patterns (`limit_bid_40_sides.csv`). It lost money on paper (settles by itself) |
+| `daily_hit_98.py` | Buys the near-certain side of daily and weekly "what price will BTC / ETH hit" markets near their end. Tiny gains, and one loss costs about 10 USD (settles by itself) |
+| `late_follow_4h.py` | Follows a large move in the last third of a BTC or ETH 4h market. Small sample, not a proven profit (settles by itself) |
 | `active_hours_down_15m.py` | Buys Down after Up-Down in active hours. Needs `data/market_class.json`: `{"block": <UTC start of the 4 h block>, "class": "CALM"/"MID"/"ACTIVE"}`. Without it the bot only logs skips |
 
 `engine/` is a separate event-driven engine with strategy plug-ins. It writes to `engine/bot/state/`. Run it from the
